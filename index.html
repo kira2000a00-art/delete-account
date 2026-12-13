@@ -9,8 +9,7 @@
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#e6f2ed;color:#1e293b;margin:0;line-height:1.55}
 .top{max-width:640px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
 .brand{font-weight:800;font-size:15px;color:#217a62;letter-spacing:.3px}
-.lbtn{background:#fff;color:#475569;border:1px solid #cbd5e1;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;margin-left:4px}
-.lbtn.act{background:#2a8c72;color:#fff;border-color:#2a8c72}
+select.lsel{background:#fff;color:#1e293b;border:1px solid #cbd5e1;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;outline:none}
 .hero{max-width:640px;margin:0 auto;padding:10px 20px 28px;text-align:center}
 .hero img{height:200px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:8px}
 h1{margin:0 0 8px;font-size:24px;color:#217a62;font-weight:800}
@@ -21,26 +20,26 @@ h1{margin:0 0 8px;font-size:24px;color:#217a62;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:5px}
-input,select{width:100%;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:11px 12px;border-radius:12px;font-size:14px;outline:none}
-input:focus,select:focus{border-color:#2a8c72;background:#fff}
+input,select.fld{width:100%;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:11px 12px;border-radius:12px;font-size:14px;outline:none}
+input:focus,select.fld:focus{border-color:#2a8c72;background:#fff}
 .btn{display:block;width:100%;margin-top:8px;padding:13px;background:#2a8c72;color:#fff;border:none;border-radius:99px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(42,140,114,.3)}
 .btn:hover{background:#217a62}
 .note{margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:12px 14px;border-radius:12px;font-size:13px}
 .mail-box{margin-top:12px;text-align:center;font-size:13px;color:#64748b}
-.mail{font-family:monospace;font-weight:700;color:#217a62;background:#e6f2ed;padding:4px 10px;border-radius:99px;user-select:all}
+.mail{font-family:monospace;font-weight:700;color:#217a62;background:#e6f2ed;padding:4px 10px;border-radius:99px;user-select:all;direction:ltr;display:inline-block}
 details{background:#fff;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(15,23,42,.06);border:1px solid #f1f5f9}
 summary{padding:16px 18px;font-weight:700;font-size:14px;color:#1e293b;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"⌄";width:22px;height:22px;border-radius:50%;background:#2a8c72;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
 details[open] summary::after{content:"⌃"}
 details p,details ul{margin:0;padding:0 18px 16px;color:#475569;font-size:14px}
-details ul{padding-left:34px}
+details ul{padding-inline-start:34px}
 </style>
 </head>
 <body>
 <div class="top">
   <span class="brand">PLAGUE-STRIKE ZOMBIE</span>
-  <div><button class="lbtn" id="be" onclick="setL('en')">EN</button><button class="lbtn" id="br" onclick="setL('ru')">RU</button></div>
+  <select class="lsel" id="ls" aria-label="Language"></select>
 </div>
 <div class="hero">
   <img src="IMG_5559.jpeg" alt="">
@@ -55,8 +54,8 @@ details ul{padding-left:34px}
         <div><label id="t3"></label><input id="fi" type="text" placeholder="SteamID / ID"></div>
       </div>
       <div class="grid">
-        <div><label id="t4"></label><select id="fp"><option>Steam (PC)</option><option>Android (Google Play)</option><option>iOS (App Store)</option></select></div>
-        <div><label id="t5"></label><select id="fr"></select></div>
+        <div><label id="t4"></label><select class="fld" id="fp"><option>Steam (PC)</option><option>Android (Google Play)</option><option>iOS (App Store)</option></select></div>
+        <div><label id="t5"></label><select class="fld" id="fr"></select></div>
       </div>
       <button class="btn" id="t6" type="button"></button>
       <div class="note" id="t7"></div>
@@ -70,17 +69,24 @@ details ul{padding-left:34px}
 const G="Plague-Strike Zombie",em="kira2000a00@"+"gmail"+".com";
 document.getElementById("em").textContent=em;
 const T={
-en:{s:["Account Deletion Center","Submit a request to permanently erase your game profile and personal data.","In-Game Nickname","Account ID / SteamID","Platform","Reason","Submit Deletion Request","Deletion takes 7–30 days after email confirmation. Progress, skins, and inventory cannot be restored.","Support email:","What data will be deleted?","Game profile, combat stats, match history, progression, and inventory.","Linked platform IDs (SteamID, Google Play, Apple ID) and contact details.","How does verification work?","Click the button above, send the pre-filled email, and reply to our confirmation message."],r:["No longer playing","Privacy / data removal","Create a new account","Other"]},
-ru:{s:["Центр удаления аккаунта","Оформите заявку на полное удаление игрового профиля и личных данных.","Игровой никнейм","ID аккаунта / SteamID","Платформа","Причина удаления","Отправить заявку","Удаление занимает 7–30 дней после подтверждения по почте. Прогресс, скины и инвентарь не восстанавливаются.","Почта поддержки:","Какие данные удаляются?","Игровой профиль, боевая статистика, история матчей, прогресс и инвентарь.","Привязанные идентификаторы (SteamID, Google Play, Apple ID) и контакты.","Как проходит подтверждение?","Нажмите кнопку выше, отправьте готовое письмо и ответьте на письмо с подтверждением."],r:["Больше не играю","Удаление личных данных","Хочу создать новый аккаунт","Другая причина"]}
+en:{n:"English",s:["Account Deletion Center","Submit a request to permanently erase your game profile and personal data.","In-Game Nickname","Account ID / SteamID","Platform","Reason","Submit Deletion Request","Deletion takes 7–30 days after email confirmation. Progress, skins, and inventory cannot be restored.","Support email:","What data will be deleted?","Game profile, combat stats, match history, progression, and inventory.","Linked platform IDs (SteamID, Google Play, Apple ID) and contact details.","How does verification work?","Click the button above, send the pre-filled email, and reply to our confirmation message."],r:["No longer playing","Privacy / data removal","Create a new account","Other"]},
+ru:{n:"Русский",s:["Центр удаления аккаунта","Оформите заявку на полное удаление игрового профиля и личных данных.","Игровой никнейм","ID аккаунта / SteamID","Платформа","Причина удаления","Отправить заявку","Удаление занимает 7–30 дней после подтверждения по почте. Прогресс, скины и инвентарь не восстанавливаются.","Почта поддержки:","Какие данные удаляются?","Игровой профиль, боевая статистика, история матчей, прогресс и инвентарь.","Привязанные идентификаторы (SteamID, Google Play, Apple ID) и контакты.","Как проходит подтверждение?","Нажмите кнопку выше, отправьте готовое письмо и ответьте на письмо с подтверждением."],r:["Больше не играю","Удаление личных данных","Хочу создать новый аккаунт","Другая причина"]},
+uk:{n:"Українська",s:["Центр видалення акаунта","Оформіть заявку на повне видалення ігрового профілю та особистих даних.","Ігровий нікнейм","ID акаунта / SteamID","Платформа","Причина видалення","Надіслати заявку","Видалення триває 7–30 днів після підтвердження поштою. Прогрес, скіни та інвентар не відновлюються.","Пошта підтримки:","Які дані видаляються?","Ігровий профіль, бойова статистика, історія матчів, прогрес та інвентар.","Прив'язані ідентифікатори (SteamID, Google Play, Apple ID) та контакти.","Як проходить підтвердження?","Натисніть кнопку вище, надішліть готовий лист і дайте відповідь на запит підтвердження."],r:["Більше не граю","Видалення особистих даних","Хочу створити новий акаунт","Інша причина"]},
+de:{n:"Deutsch",s:["Kontolöschungs-Center","Stellen Sie einen Antrag zur dauerhaften Löschung Ihres Spielprofils und Ihrer Daten.","Spielername","Konto-ID / SteamID","Plattform","Grund","Löschantrag senden","Die Löschung dauert 7–30 Tage nach E-Mail-Bestätigung. Fortschritt, Skins und Inventar sind unwiederbringlich weg.","Support-E-Mail:","Welche Daten werden gelöscht?","Spielprofil, Kampfstatistiken, Spielverlauf, Fortschritt und Inventar.","Verknüpfte Plattform-IDs (SteamID, Google Play, Apple ID) und Kontaktdaten.","Wie funktioniert die Bestätigung?","Klicken Sie oben auf die Schaltfläche, senden Sie die vorausgefüllte E-Mail und antworten Sie auf unsere Bestätigungsmail."],r:["Spiele nicht mehr","Datenschutz / Datenlöschung","Neues Konto erstellen","Sonstiges"]},
+zh:{n:"中文",s:["账号删除中心","提交申请以永久删除您的游戏资料和个人数据。","游戏昵称","账号 ID / SteamID","平台","删除原因","提交删除申请","邮件确认后需要 7–30 天完成删除。进度、皮肤和库存将无法恢复。","客服邮箱：","哪些数据会被删除？","游戏资料、战斗统计、对局历史、游戏进度及库存。","绑定的平台标识符（SteamID、Google Play、Apple ID）及联系方式。","如何进行验证？","点击上方按钮发送预填邮件，并回复我们的确认邮件即可完成删除。"],r:["不再游玩","隐私/数据清除","创建新账号","其他"]},
+ar:{n:"العربية",s:["مركز حذف الحساب","قدّم طلبًا لحذف ملفك الشخصي في اللعبة وبياناتك الشخصية نهائيًا.","الاسم داخل اللعبة","معرف الحساب / SteamID","المنصة","سبب الحذف","إرسال طلب الحذف","يستغرق الحذف من 7 إلى 30 يومًا بعد التأكيد عبر البريد. لا يمكن استعادة التقدم والمظاهر والمخزون.","بريد الدعم:","ما البيانات التي سيتم حذفها؟","ملف اللعبة، إحصائيات القتال، سجل المباريات، التقدم، والمخزون.","معرفات المنصات المرتبطة (SteamID، Google Play، Apple ID) وتفاصيل الاتصال.","كيف تتم عملية التأكيد؟","انقر على الزر أعلاه، وأرسل البريد الإلكتروني الجاهز، ثم قم بالرد على رسالة التأكيد الخاصة بنا."],r:["لم أعد ألعب","الخصوصية / إزالة البيانات","إنشاء حساب جديد","سبب آخر"]}
 };
-function setL(l){
-const d=T[l]||T.en;document.documentElement.lang=l;
+const ls=document.getElementById("ls");
+Object.keys(T).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=T[k].n;ls.appendChild(o)});
+function setL(c){
+const k=T[c]?c:"en",d=T[k];
+ls.value=k;document.documentElement.lang=k;document.documentElement.dir=k==="ar"?"rtl":"ltr";
 for(let i=0;i<=13;i++)document.getElementById("t"+i).textContent=d.s[i];
 const r=document.getElementById("fr");r.innerHTML="";d.r.forEach(x=>{const o=document.createElement("option");o.textContent=x;r.appendChild(o)});
-document.getElementById("be").className="lbtn"+(l==="en"?" act":"");
-document.getElementById("br").className="lbtn"+(l==="ru"?" act":"");
 }
-setL((navigator.language||"").startsWith("ru")?"ru":"en");
+const nl=(navigator.language||"en").toLowerCase();
+setL(T[nl]?nl:(T[nl.split("-")[0]]?nl.split("-")[0]:"en"));
+ls.onchange=()=>setL(ls.value);
 document.getElementById("t6").onclick=()=>{
 const n=document.getElementById("fn").value.trim()||"-",id=document.getElementById("fi").value.trim()||"-",p=document.getElementById("fp").value,rs=document.getElementById("fr").value;
 location.href="mailto:"+em+"?subject="+encodeURIComponent(`Account Deletion [${p}] - ${n}`)+"&body="+encodeURIComponent(`Game: ${G}\nPlatform: ${p}\nNickname: ${n}\nAccount ID / SteamID: ${id}\nReason: ${rs}\n\nPlease permanently delete my account and associated data.`);
