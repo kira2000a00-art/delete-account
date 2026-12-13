@@ -4,88 +4,84 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Account Deletion — Plague-Strike Zombie</title>
-<link rel="icon" href="IMG_5548.jpeg">
 <style>
 *{box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#08090c;color:#f1f5f9;margin:0;padding:16px;min-height:100vh}
-.wrap{max-width:680px;margin:16px auto}
-.hero{position:relative;background:linear-gradient(180deg,rgba(8,9,12,.3) 0%,rgba(8,9,12,.92) 85%,#12151d 100%),url('IMG_5525.jpeg') center/cover no-repeat;border:1px solid #2b3140;border-radius:18px;padding:24px;padding-top:120px;margin-bottom:16px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.6)}
-.top{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(11,13,18,.8);backdrop-filter:blur(6px);border:1px solid rgba(239,68,68,.5);color:#fca5a5;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
-.dot{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 10px #ef4444}
-.lang button{background:rgba(11,13,18,.85);color:#cbd5e1;border:1px solid #2b3140;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;margin-left:4px}
-.lang button.act{background:#ef4444;color:#fff;border-color:#ef4444;box-shadow:0 0 14px rgba(239,68,68,.5)}
-.brand{position:relative;display:flex;align-items:center;gap:16px}
-.ico{width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid rgba(239,68,68,.7);flex-shrink:0;box-shadow:0 6px 24px rgba(0,0,0,.7)}
-h1{margin:0 0 4px;font-size:23px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-.sub{margin:0;color:#cbd5e1;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.card{background:#12151d;border:1px solid #252b38;border-radius:16px;padding:22px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.card h2{margin:0 0 14px;font-size:16px;color:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#e6f2ed;color:#1e293b;margin:0;line-height:1.55}
+.top{max-width:640px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:15px;color:#217a62;letter-spacing:.3px}
+.lbtn{background:#fff;color:#475569;border:1px solid #cbd5e1;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;margin-left:4px}
+.lbtn.act{background:#2a8c72;color:#fff;border-color:#2a8c72}
+.hero{max-width:640px;margin:0 auto;padding:10px 20px 28px;text-align:center}
+.hero img{height:190px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:8px}
+h1{margin:0 0 8px;font-size:24px;color:#217a62;font-weight:800}
+.sub{margin:0 auto;max-width:480px;font-size:14px;color:#475569}
+.white-sec{background:#fff;border-radius:28px 28px 0 0;padding:28px 20px 40px;box-shadow:0 -4px 20px rgba(0,0,0,.04)}
+.wrap{max-width:600px;margin:0 auto}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 6px 24px rgba(15,23,42,.07);border:1px solid #f1f5f9;margin-bottom:18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{padding-top:95px}}
-label{display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
-input,select{width:100%;background:#090b10;border:1px solid #2b3140;color:#fff;padding:11px 12px;border-radius:10px;font-size:14px;outline:none}
-input:focus,select:focus{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.15)}
-.btn{width:100%;margin-top:6px;padding:14px;background:linear-gradient(90deg,#ef4444,#b91c1c);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(239,68,68,.35)}
-.btn:hover{filter:brightness(1.08)}
-.warn{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-left:4px solid #ef4444;padding:12px 14px;border-radius:9px;font-size:13px;color:#fecaca;margin-top:14px}
-.foot{margin-top:14px;padding-top:12px;border-top:1px solid #222734;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:#94a3b8}
-.mail{font-family:monospace;color:#fff;background:#090b10;padding:5px 10px;border-radius:6px;border:1px solid #2b3140;user-select:all}
-details{background:#12151d;border:1px solid #252b38;border-radius:12px;margin-bottom:10px}
-summary{padding:15px 18px;font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:5px}
+input,select{width:100%;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:11px 12px;border-radius:12px;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#2a8c72;background:#fff}
+.btn{display:block;width:100%;margin-top:8px;padding:13px;background:#2a8c72;color:#fff;border:none;border-radius:99px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(42,140,114,.3)}
+.btn:hover{background:#217a62}
+.note{margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:12px 14px;border-radius:12px;font-size:13px}
+.mail-box{margin-top:12px;text-align:center;font-size:13px;color:#64748b}
+.mail{font-family:monospace;font-weight:700;color:#217a62;background:#e6f2ed;padding:4px 10px;border-radius:99px;user-select:all}
+details{background:#fff;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(15,23,42,.06);border:1px solid #f1f5f9}
+summary{padding:16px 18px;font-weight:700;font-size:14px;color:#1e293b;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:18px;color:#ef4444}
-details[open] summary::after{content:"−"}
-details p,details ul{margin:0;padding:0 18px 16px;color:#94a3b8;font-size:14px}
+summary::after{content:"⌄";width:22px;height:22px;border-radius:50%;background:#2a8c72;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+details[open] summary::after{content:"⌃"}
+details p,details ul{margin:0;padding:0 18px 16px;color:#475569;font-size:14px}
 details ul{padding-left:34px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <div class="top">
-      <span class="tag"><span class="dot"></span><span id="t0"></span></span>
-      <div class="lang"><button id="be" onclick="setL('en')">EN</button><button id="br" onclick="setL('ru')">RU</button></div>
+<div class="top">
+  <span class="brand">PLAGUE-STRIKE ZOMBIE</span>
+  <div><button class="lbtn" id="be" onclick="setL('en')">EN</button><button class="lbtn" id="br" onclick="setL('ru')">RU</button></div>
+</div>
+<div class="hero">
+  <img src="char1.png" alt="Character">
+  <h1 id="t0"></h1>
+  <p class="sub" id="t1"></p>
+</div>
+<div class="white-sec">
+  <div class="wrap">
+    <div class="card">
+      <div class="grid">
+        <div><label id="t2"></label><input id="fn" type="text" placeholder="PlayerName"></div>
+        <div><label id="t3"></label><input id="fi" type="text" placeholder="SteamID / ID"></div>
+      </div>
+      <div class="grid">
+        <div><label id="t4"></label><select id="fp"><option>Steam (PC)</option><option>Android (Google Play)</option><option>iOS (App Store)</option></select></div>
+        <div><label id="t5"></label><select id="fr"></select></div>
+      </div>
+      <button class="btn" id="t6" type="button"></button>
+      <div class="note" id="t7"></div>
+      <div class="mail-box"><span id="t8"></span> <span class="mail" id="em"></span></div>
     </div>
-    <div class="brand">
-      <img class="ico" src="IMG_5548.jpeg" alt="Plague-Strike Zombie">
-      <div><h1>Plague-Strike Zombie</h1><p class="sub" id="t1"></p></div>
-    </div>
+    <details open><summary id="t9"></summary><ul><li id="t10"></li><li id="t11"></li></ul></details>
+    <details open><summary id="t12"></summary><p id="t13"></p></details>
   </div>
-  <div class="card">
-    <h2 id="t2"></h2>
-    <div class="grid">
-      <div><label id="t3"></label><input id="fn" type="text" placeholder="Survivor_01"></div>
-      <div><label id="t4"></label><input id="fi" type="text" placeholder="SteamID / ID"></div>
-    </div>
-    <div class="grid">
-      <div><label id="t5"></label><select id="fp"><option>Steam (PC)</option><option>Android (Google Play)</option><option>iOS (App Store)</option></select></div>
-      <div><label id="t6"></label><select id="fr"></select></div>
-    </div>
-    <button class="btn" id="sb" type="button"></button>
-    <div class="warn" id="t7"></div>
-    <div class="foot"><span id="t8"></span><span class="mail" id="em"></span></div>
-  </div>
-  <details open><summary id="t9"></summary><ul><li id="t10"></li><li id="t11"></li></ul></details>
-  <details><summary id="t12"></summary><p id="t13"></p></details>
 </div>
 <script>
 const G="Plague-Strike Zombie",em="kira2000a00@"+"gmail"+".com";
 document.getElementById("em").textContent=em;
 const T={
-en:{s:["Account Security Center","Permanent Account & Data Erasure Portal","Submit Deletion Request","In-Game Nickname","Account ID / SteamID","Platform","Reason","Generate Deletion Request","Warning: Deletion takes 7–30 days after email confirmation. Progress, skins, rank, and inventory are wiped permanently.","Direct support email:","What data will be erased?","Player profile, combat stats, match history, progression, and inventory.","Linked platform identifiers (SteamID, Google Play, Apple ID) and contact details.","How does verification work?","After clicking the button, send the pre-filled email and reply to our confirmation message to complete deletion."],r:["No longer playing","Privacy / data removal","Start fresh account","Other"]},
-ru:{s:["Центр безопасности аккаунта","Официальный портал полного удаления профиля и данных","Оформить заявку на удаление","Игровой никнейм","ID аккаунта / SteamID","Платформа","Причина удаления","Сформировать заявку","Внимание: удаление занимает 7–30 дней после подтверждения по почте. Прогресс, скины, ранг и инвентарь стираются навсегда.","Прямая почта поддержки:","Какие данные удаляются навсегда?","Игровой профиль, боевая статистика, история матчей, прогресс и инвентарь.","Привязанные идентификаторы (SteamID, Google Play, Apple ID) и контактные данные.","Как проходит подтверждение?","Нажмите кнопку выше, отправьте готовое письмо и ответьте на запрос подтверждения от поддержки."],r:["Больше не играю","Удаление личных данных","Хочу создать новый профиль","Другая причина"]}
+en:{s:["Account Deletion Center","Submit a request to permanently erase your game profile and personal data.","In-Game Nickname","Account ID / SteamID","Platform","Reason","Submit Deletion Request","Deletion takes 7–30 days after email confirmation. Progress, skins, and inventory cannot be restored.","Support email:","What data will be deleted?","Game profile, combat stats, match history, progression, and inventory.","Linked platform IDs (SteamID, Google Play, Apple ID) and contact details.","How does verification work?","Click the button above, send the pre-filled email, and reply to our confirmation message."],r:["No longer playing","Privacy / data removal","Create a new account","Other"]},
+ru:{s:["Центр удаления аккаунта","Оформите заявку на полное удаление игрового профиля и личных данных.","Игровой никнейм","ID аккаунта / SteamID","Платформа","Причина удаления","Отправить заявку","Удаление занимает 7–30 дней после подтверждения по почте. Прогресс, скины и инвентарь не восстанавливаются.","Почта поддержки:","Какие данные удаляются?","Игровой профиль, боевая статистика, история матчей, прогресс и инвентарь.","Привязанные идентификаторы (SteamID, Google Play, Apple ID) и контакты.","Как проходит подтверждение?","Нажмите кнопку выше, отправьте готовое письмо и ответьте на письмо с подтверждением."],r:["Больше не играю","Удаление личных данных","Хочу создать новый аккаунт","Другая причина"]}
 };
 function setL(l){
 const d=T[l]||T.en;document.documentElement.lang=l;
 for(let i=0;i<=13;i++)document.getElementById("t"+i).textContent=d.s[i];
-document.getElementById("sb").textContent=d.s[7];
 const r=document.getElementById("fr");r.innerHTML="";d.r.forEach(x=>{const o=document.createElement("option");o.textContent=x;r.appendChild(o)});
-document.getElementById("be").className=l==="en"?"act":"";
-document.getElementById("br").className=l==="ru"?"act":"";
+document.getElementById("be").className="lbtn"+(l==="en"?" act":"");
+document.getElementById("br").className="lbtn"+(l==="ru"?" act":"");
 }
 setL((navigator.language||"").startsWith("ru")?"ru":"en");
-document.getElementById("sb").onclick=()=>{
+document.getElementById("t6").onclick=()=>{
 const n=document.getElementById("fn").value.trim()||"-",id=document.getElementById("fi").value.trim()||"-",p=document.getElementById("fp").value,rs=document.getElementById("fr").value;
 location.href="mailto:"+em+"?subject="+encodeURIComponent(`Account Deletion [${p}] - ${n}`)+"&body="+encodeURIComponent(`Game: ${G}\nPlatform: ${p}\nNickname: ${n}\nAccount ID / SteamID: ${id}\nReason: ${rs}\n\nPlease permanently delete my account and associated data.`);
 };
