@@ -6,42 +6,78 @@
 <title>Account Deletion — Plague-Strike Zombie</title>
 <style>
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f1115;color:#e6e8ec;margin:0;padding:20px;line-height:1.6}
-.box{max-width:640px;margin:24px auto;background:#181b22;padding:28px;border-radius:12px;border:1px solid #2a2f3a}
+.box{max-width:660px;margin:24px auto;background:#181b22;padding:28px;border-radius:12px;border:1px solid #2a2f3a}
 .top{display:flex;justify-content:flex-end;margin-bottom:16px}
+select{background:#0f1115;color:#fff;border:1px solid #2a2f3a;padding:8px 12px;border-radius:8px;font-size:14px;cursor:pointer}
 h1{margin-top:0;font-size:24px;color:#fff}
 h2{font-size:18px;margin-top:24px;color:#fff}
 p,li{color:#c2c7d0;font-size:15px}
-.mail{display:inline-block;margin-top:8px;padding:8px 12px;background:#0f1115;border:1px solid #2a2f3a;border-radius:6px;color:#fff;font-family:monospace;font-size:14px;user-select:all}
+.mail{display:inline-block;margin-top:8px;padding:8px 12px;background:#0f1115;border:1px solid #2a2f3a;border-radius:6px;color:#fff;font-family:monospace;font-size:14px;user-select:all;direction:ltr}
 .btn{display:inline-block;margin-top:16px;padding:12px 20px;background:#e53935;color:#fff;font-weight:600;border-radius:8px;border:none;cursor:pointer;font-size:15px}
 .btn:hover{background:#c62828}
-.note{margin-top:20px;padding:12px 16px;background:#20242e;border-left:4px solid #e53935;font-size:14px}
+.note{margin-top:20px;padding:12px 16px;background:#20242e;border-inline-start:4px solid #e53935;font-size:14px}
 </style>
 </head>
 <body>
 <div class="box">
-  <div class="top"><div id="gt"></div></div>
-  <h1>Account Deletion Request</h1>
-  <p>On this page, you can request the permanent deletion of your <strong>Plague-Strike Zombie</strong> account and associated personal data.</p>
-  <h2>How to Submit a Request</h2>
-  <ol>
-    <li>Click the button below or email our support team manually:<br><span class="mail" id="em"></span></li>
-    <li>Include your in-game nickname, account ID, or linked email/SteamID so we can locate your profile.</li>
-    <li>Confirm the deletion when you receive a reply from support.</li>
-  </ol>
-  <button class="btn" id="mb" type="button">Send Deletion Request</button>
-  <h2>What Data Is Deleted</h2>
-  <ul>
-    <li>Game profile, stats, progress, and in-game inventory.</li>
-    <li>Linked account identifiers and contact details.</li>
-  </ul>
-  <div class="note"><strong>Processing time:</strong> Deletion takes 7–30 days after confirmation. Once completed, your account cannot be restored.</div>
+  <div class="top"><select id="ls" aria-label="Language"></select></div>
+  <h1 id="t1"></h1><p id="t2"></p><h2 id="t3"></h2>
+  <ol><li><span id="t4"></span><br><span class="mail" id="em"></span></li><li id="t5"></li><li id="t6"></li></ol>
+  <button class="btn" id="mb" type="button"></button>
+  <h2 id="t8"></h2><ul><li id="t9"></li><li id="t10"></li></ul>
+  <div class="note" id="t11"></div>
 </div>
 <script>
-const em="kira2000a00@"+"gmail"+".com";
+const G="Plague-Strike Zombie",em="kira2000a00@"+"gmail"+".com";
 document.getElementById("em").textContent=em;
-document.getElementById("mb").onclick=()=>{location.href="mailto:"+em+"?subject="+encodeURIComponent("Account Deletion - Plague-Strike Zombie")};
-function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en'},'gt')}
+const T={
+en:["English","Account Deletion Request",`Request permanent deletion of your ${G} account and personal data.`,"How to Submit","Click the button below or email support manually:","Include your in-game nickname, account ID, or linked email/SteamID.","Confirm deletion when you receive a reply from support.","Send Deletion Request","Deleted Data","Game profile, stats, progress, and in-game inventory.","Linked account identifiers and contact details.","Processing time: 7–30 days after confirmation. Deletion is permanent."],
+ru:["Русский","Запрос на удаление аккаунта",`Запросите полное удаление вашего аккаунта ${G} и персональных данных.`,"Как подать запрос","Нажмите кнопку ниже или напишите вручную на почту поддержки:","Укажите игровой никнейм, ID аккаунта или привязанный email/SteamID.","Подтвердите удаление в ответном письме от поддержки.","Отправить запрос на удаление","Удаляемые данные","Игровой профиль, статистика, прогресс и инвентарь.","Привязанные идентификаторы аккаунта и контактные данные.","Срок обработки: 7–30 дней после подтверждения. Восстановление невозможно."],
+uk:["Українська","Запит на видалення акаунта",`Подайте запит на повне видалення вашого акаунта ${G} та персональних даних.`,"Як подати запит","Натисніть кнопку нижче або напишіть вручну на пошту підтримки:","Вкажіть ігровий нікнейм, ID акаунта або прив'язаний email/SteamID.","Підтвердіть видалення у листі-відповіді від підтримки.","Надіслати запит на видалення","Які дані видаляються","Ігровий профіль, статистика, прогрес та інвентар.","Прив'язані ідентифікатори акаунта та контактні дані.","Термін обробки: 7–30 днів після підтвердження. Відновлення неможливе."],
+de:["Deutsch","Antrag auf Kontolöschung",`Beantragen Sie die dauerhafte Löschung Ihres ${G}-Kontos und Ihrer Daten.`,"So stellen Sie einen Antrag","Klicken Sie unten oder schreiben Sie manuell an den Support:","Geben Sie Spielernamen, Konto-ID oder verknüpfte E-Mail/SteamID an.","Bestätigen Sie die Löschung in der Antwort-E-Mail des Supports.","Löschantrag senden","Gelöschte Daten","Spielprofil, Statistiken, Fortschritt und Inventar.","Verknüpfte Kontokennungen und Kontaktdaten.","Bearbeitungszeit: 7–30 Tage nach Bestätigung. Nicht wiederherstellbar."],
+fr:["Français","Suppression de compte",`Demandez la suppression définitive de votre compte ${G} et de vos données.`,"Comment faire la demande","Cliquez ci-dessous ou envoyez un e-mail au support :","Indiquez votre pseudo, ID de compte ou e-mail/SteamID associé.","Confirmez la suppression dans l'e-mail de réponse du support.","Envoyer la demande","Données supprimées","Profil, statistiques, progression et inventaire en jeu.","Identifiants liés et coordonnées.","Délai : 7 à 30 jours après confirmation. Action irréversible."],
+es:["Español (España)","Eliminación de cuenta",`Solicita la eliminación permanente de tu cuenta de ${G} y tus datos.`,"Cómo enviar solicitud","Pulsa el botón o escribe manualmente al correo de soporte:","Indica tu apodo en el juego, ID de cuenta o correo/SteamID vinculado.","Confirma la eliminación al recibir respuesta del soporte.","Enviar solicitud","Datos eliminados","Perfil, estadísticas, progreso e inventario del juego.","Identificadores de cuenta vinculados y datos de contacto.","Plazo: 7–30 días tras confirmar. La eliminación es irreversible."],
+"es-419":["Español (Latinoamérica)","Eliminación de cuenta",`Solicita la eliminación permanente de tu cuenta de ${G} y tus datos.`,"Cómo enviar solicitud","Presiona el botón o envía un correo manual a soporte:","Incluye tu apodo en el juego, ID de cuenta o correo/SteamID vinculado.","Confirma la eliminación cuando recibas respuesta de soporte.","Enviar solicitud","Datos eliminados","Perfil, estadísticas, progreso e inventario del juego.","Identificadores de cuenta vinculados y datos de contacto.","Tiempo: 7–30 días tras confirmarse. No se puede deshacer."],
+"pt-PT":["Português (Portugal)","Eliminação de conta",`Peça a eliminação permanente da sua conta ${G} e dados associados.`,"Como pedir","Clique abaixo ou envie um e-mail manual para o suporte:","Indique o nome no jogo, ID da conta ou e-mail/SteamID associado.","Confirme a eliminação na resposta do suporte.","Enviar pedido","Dados eliminados","Perfil, estatísticas, progresso e inventário.","Identificadores associados e dados de contacto.","Prazo: 7–30 dias após confirmação. Ação irreversível."],
+"pt-BR":["Português (Brasil)","Exclusão de conta",`Solicite a exclusão permanente da sua conta ${G} e dados vinculados.`,"Como solicitar","Clique abaixo ou envie um e-mail manual para o suporte:","Informe seu apelido, ID da conta ou e-mail/SteamID vinculado.","Confirme a exclusão ao receber a resposta do suporte.","Enviar solicitação","Dados excluídos","Perfil, estatísticas, progresso e inventário.","Identificadores vinculados e dados de contato.","Prazo: 7–30 dias após confirmação. Não pode ser desfeita."],
+it:["Italiano","Eliminazione account",`Richiedi l'eliminazione permanente del tuo account ${G} e dei dati.`,"Come inviare richiesta","Clicca qui sotto o scrivi manualmente al supporto:","Indica nickname, ID account o email/SteamID collegato.","Conferma l'eliminazione nell'email di risposta del supporto.","Invia richiesta","Dati eliminati","Profilo, statistiche, progressi e inventario di gioco.","Identificatori collegati e dettagli di contatto.","Tempi: 7–30 giorni dalla conferma. Operazione irreversibile."],
+pl:["Polski","Usunięcie konta",`Poproś o trwałe usunięcie konta ${G} oraz powiązanych danych.`,"Jak złożyć wniosek","Kliknij poniżej lub napisz ręcznie na adres wsparcia:","Podaj nick w grze, ID konta lub powiązany e-mail/SteamID.","Potwierdź usunięcie w odpowiedzi od wsparcia.","Wyślij wniosek","Usuwane dane","Profil gry, statystyki, postępy i ekwipunek.","Powiązane identyfikatory konta i dane kontaktowe.","Czas: 7–30 dni od potwierdzenia. Działanie nieodwracalne."],
+tr:["Türkçe","Hesap Silme Talebi",`${G} hesabınızın ve verilerinizin kalıcı olarak silinmesini talep edin.`,"Nasıl Talep Gönderilir","Aşağıya tıklayın veya destek e-postasına manuel yazın:","Oyun içi adınızı, hesap ID'nizi veya bağlı e-posta/SteamID bilginizi yazın.","Destek yanıt e-postasında silme işlemini onaylayın.","Talep Gönder","Silinen Veriler","Oyun profili, istatistikler, ilerleme ve envanter.","Bağlı hesap tanımlayıcıları ve iletişim bilgileri.","Süre: Onaydan sonra 7–30 gün. Geri alınamaz."]
+};
+Object.assign(T,{
+"zh-CN":["简体中文","账号删除申请",`申请永久删除您的 ${G} 账号及相关个人数据。`,"提交方式","点击下方按钮，或手动发送邮件至客服邮箱：","注明您的游戏昵称、账号 ID 或绑定的邮箱/SteamID。","收到客服回复邮件后确认删除。","发送删除申请","删除的数据","游戏资料、统计数据、进度及游戏内库存。","关联的账号标识符及联系方式。","处理时间：确认后 7–30 天内完成，无法恢复。"],
+"zh-TW":["繁體中文","帳號刪除申請",`申請永久刪除您的 ${G} 帳號及相關個人資料。`,"提交方式","點擊下方按鈕，或手動寄信至客服信箱：","註明您的遊戲暱稱、帳號 ID 或綁定的電子郵件/SteamID。","收到客服回覆後確認刪除。","傳送刪除申請","刪除的資料","遊戲檔案、統計數據、進度及遊戲內物品庫。","關聯的帳號識別碼與聯絡資訊。","處理時間：確認後 7–30 天內完成，無法復原。"],
+ja:["日本語","アカウント削除申請",`${G} アカウントおよび関連個人データの完全削除を申請します。`,"申請方法","下のボタンをクリックするか、サポートへ直接メールしてください：","ゲーム内ニックネーム、アカウントID、または連携メール/SteamIDを記載してください。","サポートからの返信メールで削除を確定してください。","削除申請を送信","削除されるデータ","プロフィール、戦績、進行状況、ゲーム内インベントリ。","連携されたアカウント識別子および連絡先情報。","処理期間：確認後7〜30日以内。復元はできません。"],
+ko:["한국어","계정 삭제 요청",`${G} 계정 및 관련 개인 데이터의 영구 삭제를 요청합니다.`,"요청 방법","아래 버튼을 클릭하거나 고객지원 이메일로 직접 문의하세요:","게임 닉네임, 계정 ID 또는 연동된 이메일/SteamID를 적어 주세요.","고객지원 회신 메일에서 삭제를 최종 확인해 주세요.","삭제 요청 보내기","삭제되는 데이터","게임 프로필, 통계, 진행 데이터 및 인벤토리.","연동된 계정 식별자 및 연락처 정보.","처리 기간: 확인 후 7~30일 이내. 복구 불가."],
+cs:["Čeština","Smazání účtu",`Požádejte o trvalé smazání účtu ${G} a osobních údajů.`,"Jak podat žádost","Klikněte níže nebo napište ručně na e-mail podpory:","Uveďte herní přezdívku, ID účtu nebo propojený e-mail/SteamID.","Potvrďte smazání v odpovědi od podpory.","Odeslat žádost","Mazaná data","Herní profil, statistiky, postup a inventář.","Propojené identifikátory účtu a kontaktní údaje.","Doba: 7–30 dní od potvrzení. Nevratné."],
+da:["Dansk","Sletning af konto",`Anmod om permanent sletning af din ${G}-konto og persondata.`,"Sådan anmoder du","Klik nedenfor eller send en e-mail manuelt til support:","Angiv kaldenavn, konto-ID eller tilknyttet e-mail/SteamID.","Bekræft sletningen i svaret fra support.","Send anmodning","Slettede data","Spilprofil, statistik, fremskridt og inventar.","Tilknyttede konto-id'er og kontaktoplysninger.","Behandlingstid: 7–30 dage efter bekræftelse. Kan ikke fortrydes."],
+nl:["Nederlands","Accountverwijdering",`Vraag permanente verwijdering aan van je ${G}-account en gegevens.`,"Verzoek indienen","Klik hieronder of mail handmatig naar ondersteuning:","Vermeld spelersnaam, account-ID of gekoppelde e-mail/SteamID.","Bevestig verwijdering in de antwoordmail van ondersteuning.","Verzoek verzenden","Verwijderde gegevens","Spelprofiel, statistieken, voortgang en inventaris.","Gekoppelde account-ID's en contactgegevens.","Verwerkingstijd: 7–30 dagen na bevestiging. Onomkeerbaar."],
+fi:["Suomi","Tilin poisto",`Pyydä ${G}-tilisi ja henkilötietojesi pysyvää poistamista.`,"Näin pyydät","Napsauta alla tai lähetä sähköposti tukeen:","Ilmoita pelinimi, tilin tunnus tai linkitetty sähköposti/SteamID.","Vahvista poisto tuen vastausviestissä.","Lähetä pyyntö","Poistettavat tiedot","Peliprofiili, tilastot, edistyminen ja tavaraluettelo.","Linkitetyt tilitunnisteet ja yhteystiedot.","Käsittelyaika: 7–30 päivää vahvistuksesta. Ei voi palauttaa."],
+el:["Ελληνικά","Διαγραφή λογαριασμού",`Ζητήστε τη μόνιμη διαγραφή του λογαριασμού σας στο ${G}.`,"Υποβολή αιτήματος","Πατήστε παρακάτω ή στείλτε email στην υποστήριξη:","Αναφέρετε ψευδώνυμο, ID λογαριασμού ή συνδεδεμένο email/SteamID.","Επιβεβαιώστε τη διαγραφή στο email απάντησης.","Αποστολή αιτήματος","Δεδομένα που διαγράφονται","Προφίλ, στατιστικά, πρόοδος και απόθεμα παιχνιδιού.","Συνδεδεμένα αναγνωριστικά και στοιχεία επικοινωνίας.","Χρόνος: 7–30 ημέρες μετά την επιβεβαίωση. Οριστική διαγραφή."],
+hu:["Magyar","Fióktörlés",`Kérd a ${G} fiókod és személyes adataid végleges törlését.`,"Kérelem küldése","Kattints alább vagy írj manuálisan az ügyfélszolgálatnak:","Add meg a játékbeli neved, fiókazonosítód vagy e-mail/SteamID címed.","Erősítsd meg a törlést az ügyfélszolgálat válaszlevelében.","Kérelem küldése","Törölt adatok","Játékprofil, statisztikák, előrehaladás és leltár.","Társított fiókazonosítók és elérhetőségek.","Idő: 7–30 nap a megerősítéstől. Nem vonható vissza."],
+id:["Bahasa Indonesia","Penghapusan Akun",`Minta penghapusan permanen akun ${G} dan data pribadi Anda.`,"Cara Mengajukan","Klik di bawah atau kirim email manual ke dukungan:","Sertakan nama panggilan, ID akun, atau email/SteamID terhubung.","Konfirmasi penghapusan saat menerima balasan dukungan.","Kirim Permintaan","Data yang Dihapus","Profil game, statistik, progres, dan inventaris.","Pengidentifikasi akun tertaut dan detail kontak.","Waktu: 7–30 hari setelah konfirmasi. Tidak dapat dipulihkan."],
+no:["Norsk","Sletting av konto",`Be om permanent sletting av ${G}-kontoen din og personopplysninger.`,"Slik ber du om sletting","Klikk nedenfor eller send e-post manuelt til kundestøtte:","Oppgi kallenavn, konto-ID eller tilknyttet e-post/SteamID.","Bekreft slettingen når du får svar fra kundestøtte.","Send forespørsel","Data som slettes","Spillprofil, statistikk, fremdrift og inventar.","Tilknyttede kontoidentifikatorer og kontaktopplysninger.","Tid: 7–30 dager etter bekreftelse. Kan ikke angres."],
+ro:["Română","Ștergerea contului",`Solicită ștergerea permanentă a contului tău ${G} și a datelor.`,"Cum trimiți solicitarea","Apasă mai jos sau trimite manual un e-mail la asistență:","Include porecla, ID-ul contului sau e-mailul/SteamID-ul asociat.","Confirmă ștergerea când primești răspuns de la asistență.","Trimite solicitarea","Date șterse","Profil, statistici, progres și inventarul din joc.","Identificatori asociați și date de contact.","Timp: 7–30 zile după confirmare. Acțiune ireversibilă."],
+sv:["Svenska","Kontoradering",`Begär permanent radering av ditt ${G}-konto och personuppgifter.`,"Så begär du radering","Klicka nedan eller skicka mejl manuellt till supporten:","Ange smeknamn, konto-ID eller kopplad e-post/SteamID.","Bekräfta raderingen i svar från supporten.","Skicka begäran","Data som raderas","Spelprofil, statistik, framsteg och inventarie.","Kopplade kontoidentifierare och kontaktuppgifter.","Tid: 7–30 dagar efter bekräftelse. Kan inte ångras."],
+th:["ไทย","ขอลบบัญชี",`ส่งคำขอลบบัญชี ${G} และข้อมูลส่วนบุคคลอย่างถาวร`,"วิธีส่งคำขอ","คลิกด้านล่าง หรือส่งอีเมลด้วยตนเองไปที่ฝ่ายสนับสนุน:","ระบุชื่อเล่นในเกม ID บัญชี หรืออีเมล/SteamID ที่เชื่อมต่อ","ยืนยันการลบเมื่อได้รับอีเมลตอบกลับจากฝ่ายสนับสนุน","ส่งคำขอ","ข้อมูลที่ถูกลบ","โปรไฟล์เกม สถิติ ความคืบหน้า และไอเทมในเกม","ตัวระบุบัญชีที่เชื่อมต่อและข้อมูลติดต่อ","เวลาดำเนินการ: 7–30 วันหลังยืนยัน ไม่สามารถกู้คืนได้"],
+vi:["Tiếng Việt","Xóa tài khoản",`Yêu cầu xóa vĩnh viễn tài khoản ${G} và dữ liệu cá nhân.`,"Cách gửi yêu cầu","Nhấn bên dưới hoặc gửi email thủ công đến hỗ trợ:","Ghi rõ tên nhân vật, ID tài khoản hoặc email/SteamID liên kết.","Xác nhận xóa khi nhận được phản hồi từ hỗ trợ.","Gửi yêu cầu","Dữ liệu bị xóa","Hồ sơ, thống kê, tiến trình và kho đồ trong game.","Mã định danh liên kết và thông tin liên hệ.","Thời gian: 7–30 ngày sau xác nhận. Không thể khôi phục."],
+bg:["Български","Изтриване на акаунт",`Заявете окончателно изтриване на вашия акаунт в ${G} и лични данни.`,"Как да подадете заявка","Натиснете по-долу или пишете ръчно на имейла за поддръжка:","Посочете никнейм, ID на акаунта или свързан имейл/SteamID.","Потвърдете изтриването в отговора от поддръжката.","Изпрати заявка","Изтривани данни","Игрови профил, статистика, напредък и инвентар.","Свързани идентификатори и данни за контакт.","Срок: 7–30 дни след потвърждение. Необратимо."],
+ar:["العربية","حذف الحساب",`اطلب الحذف الدائم لحسابك في ${G} وبياناتك الشخصية.`,"كيفية الإرسال","انقر أدناه أو أرسل رسالة يدويًا إلى بريد الدعم:","اذكر اسمك أو معرف الحساب أو البريد/SteamID المرتبط.","أكد الحذف عند تلقي رد من فريق الدعم.","إرسال الطلب","البيانات المحذوفة","ملف اللعبة والإحصائيات والتقدم والمخزون.","معرفات الحساب المرتبطة وتفاصيل الاتصال.","المدة: 7–30 يومًا بعد التأكيد. لا يمكن الاستعادة."]
+});
+
+const ls=document.getElementById("ls");
+Object.keys(T).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=T[k][0];ls.appendChild(o)});
+function setL(c){
+  const k=T[c]?c:"en",v=T[k];
+  ls.value=k;document.documentElement.lang=k;document.documentElement.dir=k==="ar"?"rtl":"ltr";
+  document.title=v[1]+" — "+G;
+  [1,2,3,4,5,6,8,9,10,11].forEach(i=>document.getElementById("t"+i).textContent=v[i]);
+  document.getElementById("mb").textContent=v[7];
+}
+const nl=navigator.language||"en";
+setL(T[nl]?nl:(T[nl.split("-")[0]]?nl.split("-")[0]:"en"));
+ls.onchange=()=>setL(ls.value);
+document.getElementById("mb").onclick=()=>{location.href="mailto:"+em+"?subject="+encodeURIComponent("Account Deletion - "+G)};
 </script>
-<script src="https://google.com"></script>
 </body>
 </html>
