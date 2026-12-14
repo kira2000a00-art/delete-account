@@ -207,7 +207,7 @@ padding:20px 10px 0
 [dir="rtl"] .mail{direction:ltr}
 
 
-[dir="rtl"] .top{direction:rtl}
+[dir="rtl"] .top{direction:ltr}
 [dir="rtl"] .top .brand{text-align:right}
 [dir="rtl"] .top .lsel{direction:rtl;text-align:right}
 
@@ -372,6 +372,10 @@ ls.value=k;
 document.documentElement.lang=d.lang;
 
 document.documentElement.dir=k==="ar"?"rtl":"ltr";
+const topbar=document.querySelector(".top");
+topbar.style.direction="ltr";
+topbar.style.flexDirection=k==="ar"?"row-reverse":"row";
+ls.style.direction=k==="ar"?"rtl":"ltr";
 
 document.getElementById("privacy-link").textContent=PRIVACY_LINK_TEXT[k];
 document.getElementById("terms-link").textContent=TERMS_LINK_TEXT[k];
