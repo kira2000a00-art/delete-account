@@ -765,17 +765,7 @@ r.appendChild(o);
 
 }
 
-const nl=(navigator.language||"en").toLowerCase();
-
-setL(
-
-T[nl]?nl:
-
-(T[nl.split("-")[0]]?nl.split("-")[0]:"en")
-
-);
-
-ls.onchange=()=>setL(ls.value);
+PSZLanguage.bindSelect("ls", Object.keys(T), setL);
 
 document.getElementById("t6").onclick=()=>{
 
@@ -817,6 +807,7 @@ location.href=
 
 </script>
 
+<script src="https://kira2000a00-art.github.io/privacy-policy/assets/language.js"></script>
 </body>
 
 </html>
