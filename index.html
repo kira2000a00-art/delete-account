@@ -42,9 +42,9 @@ select.lsel{
 
 background:#fff;color:#1e293b;border:1px solid #cbd5e1;
 
-padding:6px 12px;border-radius:99px;font-size:13px;
+padding:9px 14px;border-radius:99px;font-size:13px;
 
-font-weight:700;cursor:pointer;outline:none;max-width:150px
+font-weight:700;cursor:pointer;outline:none;max-width:110px;min-width:86px;appearance:none;-webkit-appearance:none
 
 }
 
@@ -217,7 +217,7 @@ padding:20px 10px 0
 
   <span class="brand">PLAGUE-STRIKE ZOMBIE</span>
 
-  <select class="lsel" id="ls" aria-label="Language"></select>
+  <select class="lsel" id="ls" aria-label="Choose language" title="Choose language"></select>
 
 </div>
 
@@ -350,7 +350,7 @@ const o=document.createElement("option");
 
 o.value=k;
 
-o.textContent=T[k].n;
+o.textContent="🌐 "+k.toUpperCase();
 
 ls.appendChild(o);
 
