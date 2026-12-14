@@ -44,7 +44,7 @@ background:#fff;color:#1e293b;border:1px solid #cbd5e1;
 
 padding:9px 14px;border-radius:99px;font-size:13px;
 
-font-weight:700;cursor:pointer;outline:none;max-width:110px;min-width:86px;appearance:none;-webkit-appearance:none
+font-weight:700;cursor:pointer;outline:none;max-width:190px;min-width:0;padding:9px 34px 9px 13px;box-shadow:0 2px 8px rgba(0,0,0,.10);appearance:none;-webkit-appearance:none
 
 }
 
@@ -350,7 +350,7 @@ const o=document.createElement("option");
 
 o.value=k;
 
-o.textContent="🌐 "+k.toUpperCase()+" ▾";
+o.textContent="🌐 "+({en:"English",ru:"Русский",uk:"Українська",de:"Deutsch",zh:"中文",ar:"العربية"}[k]||"English");
 
 ls.appendChild(o);
 
