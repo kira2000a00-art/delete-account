@@ -322,7 +322,7 @@ padding:20px 10px 0
 
   </details>
 
-  <div class="footer"><a id="privacy-link" href="https://kira2000a00-art.github.io/privacy-policy/">Privacy Policy</a></div>
+  <div class="footer"><a id="privacy-link" href="https://kira2000a00-art.github.io/privacy-policy/">Privacy Policy</a> · <a id="terms-link" href="https://kira2000a00-art.github.io/privacy-policy/terms-of-service.html">Terms of Service</a></div>
 
   <div class="footer" id="t17"></div>
 
@@ -345,6 +345,15 @@ const PRIVACY_LINK_TEXT={
  de:"Datenschutzerklärung",
  zh:"隐私政策",
  ar:"سياسة الخصوصية"
+};
+
+const TERMS_LINK_TEXT={
+ en:"Terms of Service",
+ ru:"Пользовательское соглашение",
+ uk:"Умови користування",
+ de:"Nutzungsbedingungen",
+ zh:"服务条款",
+ ar:"شروط الخدمة"
 };
 
 const T={
@@ -702,6 +711,7 @@ document.documentElement.lang=d.lang;
 document.documentElement.dir=k==="ar"?"rtl":"ltr";
 
 document.getElementById("privacy-link").textContent=PRIVACY_LINK_TEXT[k];
+document.getElementById("terms-link").textContent=TERMS_LINK_TEXT[k];
 
 for(let i=0;i<d.s.length;i++){
 
