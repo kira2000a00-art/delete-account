@@ -1,96 +1,721 @@
+
+
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<meta name="description" content="Request deletion of your Plague-Strike Zombie game account and associated personal data.">
+
 <title>Account Deletion — Plague-Strike Zombie</title>
+
 <style>
+
 *{box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#e6f2ed;color:#1e293b;margin:0;line-height:1.55}
-.top{max-width:640px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:800;font-size:15px;color:#217a62;letter-spacing:.3px}
-select.lsel{background:#fff;color:#1e293b;border:1px solid #cbd5e1;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;outline:none}
-.hero{max-width:640px;margin:0 auto;padding:10px 20px 28px;text-align:center}
-.hero img{height:200px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:8px}
-h1{margin:0 0 8px;font-size:24px;color:#217a62;font-weight:800}
-.sub{margin:0 auto;max-width:480px;font-size:14px;color:#475569}
-.white-sec{background:#fff;border-radius:28px 28px 0 0;padding:28px 20px 40px;box-shadow:0 -4px 20px rgba(0,0,0,.04)}
-.wrap{max-width:600px;margin:0 auto}
-.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 6px 24px rgba(15,23,42,.07);border:1px solid #f1f5f9;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}}
-label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:5px}
-input,select.fld{width:100%;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:11px 12px;border-radius:12px;font-size:14px;outline:none}
-input:focus,select.fld:focus{border-color:#2a8c72;background:#fff}
-.btn{display:block;width:100%;margin-top:8px;padding:13px;background:#2a8c72;color:#fff;border:none;border-radius:99px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(42,140,114,.3)}
-.btn:hover{background:#217a62}
-.note{margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:12px 14px;border-radius:12px;font-size:13px}
-.mail-box{margin-top:12px;text-align:center;font-size:13px;color:#64748b}
-.mail{font-family:monospace;font-weight:700;color:#217a62;background:#e6f2ed;padding:4px 10px;border-radius:99px;user-select:all;direction:ltr;display:inline-block}
-details{background:#fff;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(15,23,42,.06);border:1px solid #f1f5f9}
-summary{padding:16px 18px;font-weight:700;font-size:14px;color:#1e293b;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"⌄";width:22px;height:22px;border-radius:50%;background:#2a8c72;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-details[open] summary::after{content:"⌃"}
-details p,details ul{margin:0;padding:0 18px 16px;color:#475569;font-size:14px}
-details ul{padding-inline-start:34px}
-</style>
-</head>
-<body>
-<div class="top">
-  <span class="brand">PLAGUE-STRIKE ZOMBIE</span>
-  <select class="lsel" id="ls" aria-label="Language"></select>
-</div>
-<div class="hero">
-  <img src="IMG_5559.jpeg" alt="">
-  <h1 id="t0"></h1>
-  <p class="sub" id="t1"></p>
-</div>
-<div class="white-sec">
-  <div class="wrap">
-    <div class="card">
-      <div class="grid">
-        <div><label id="t2"></label><input id="fn" type="text" placeholder="PlayerName"></div>
-        <div><label id="t3"></label><input id="fi" type="text" placeholder="SteamID / ID"></div>
-      </div>
-      <div class="grid">
-        <div><label id="t4"></label><select class="fld" id="fp"><option>Steam (PC)</option><option>Android (Google Play)</option><option>iOS (App Store)</option></select></div>
-        <div><label id="t5"></label><select class="fld" id="fr"></select></div>
-      </div>
-      <button class="btn" id="t6" type="button"></button>
-      <div class="note" id="t7"></div>
-      <div class="mail-box"><span id="t8"></span> <span class="mail" id="em"></span></div>
-    </div>
-    <details open><summary id="t9"></summary><ul><li id="t10"></li><li id="t11"></li></ul></details>
-    <details open><summary id="t12"></summary><p id="t13"></p></details>
-  </div>
-</div>
-<script>
-const G="Plague-Strike Zombie",em="kira2000a00@"+"gmail"+".com";
-document.getElementById("em").textContent=em;
-const T={
-en:{n:"English",s:["Account Deletion Center","Submit a request to permanently erase your game profile and personal data.","In-Game Nickname","Account ID / SteamID","Platform","Reason","Submit Deletion Request","Deletion takes 7–30 days after email confirmation. Progress, skins, and inventory cannot be restored.","Support email:","What data will be deleted?","Game profile, combat stats, match history, progression, and inventory.","Linked platform IDs (SteamID, Google Play, Apple ID) and contact details.","How does verification work?","Click the button above, send the pre-filled email, and reply to our confirmation message."],r:["No longer playing","Privacy / data removal","Create a new account","Other"]},
-ru:{n:"Русский",s:["Центр удаления аккаунта","Оформите заявку на полное удаление игрового профиля и личных данных.","Игровой никнейм","ID аккаунта / SteamID","Платформа","Причина удаления","Отправить заявку","Удаление занимает 7–30 дней после подтверждения по почте. Прогресс, скины и инвентарь не восстанавливаются.","Почта поддержки:","Какие данные удаляются?","Игровой профиль, боевая статистика, история матчей, прогресс и инвентарь.","Привязанные идентификаторы (SteamID, Google Play, Apple ID) и контакты.","Как проходит подтверждение?","Нажмите кнопку выше, отправьте готовое письмо и ответьте на письмо с подтверждением."],r:["Больше не играю","Удаление личных данных","Хочу создать новый аккаунт","Другая причина"]},
-uk:{n:"Українська",s:["Центр видалення акаунта","Оформіть заявку на повне видалення ігрового профілю та особистих даних.","Ігровий нікнейм","ID акаунта / SteamID","Платформа","Причина видалення","Надіслати заявку","Видалення триває 7–30 днів після підтвердження поштою. Прогрес, скіни та інвентар не відновлюються.","Пошта підтримки:","Які дані видаляються?","Ігровий профіль, бойова статистика, історія матчів, прогрес та інвентар.","Прив'язані ідентифікатори (SteamID, Google Play, Apple ID) та контакти.","Як проходить підтвердження?","Натисніть кнопку вище, надішліть готовий лист і дайте відповідь на запит підтвердження."],r:["Більше не граю","Видалення особистих даних","Хочу створити новий акаунт","Інша причина"]},
-de:{n:"Deutsch",s:["Kontolöschungs-Center","Stellen Sie einen Antrag zur dauerhaften Löschung Ihres Spielprofils und Ihrer Daten.","Spielername","Konto-ID / SteamID","Plattform","Grund","Löschantrag senden","Die Löschung dauert 7–30 Tage nach E-Mail-Bestätigung. Fortschritt, Skins und Inventar sind unwiederbringlich weg.","Support-E-Mail:","Welche Daten werden gelöscht?","Spielprofil, Kampfstatistiken, Spielverlauf, Fortschritt und Inventar.","Verknüpfte Plattform-IDs (SteamID, Google Play, Apple ID) und Kontaktdaten.","Wie funktioniert die Bestätigung?","Klicken Sie oben auf die Schaltfläche, senden Sie die vorausgefüllte E-Mail und antworten Sie auf unsere Bestätigungsmail."],r:["Spiele nicht mehr","Datenschutz / Datenlöschung","Neues Konto erstellen","Sonstiges"]},
-zh:{n:"中文",s:["账号删除中心","提交申请以永久删除您的游戏资料和个人数据。","游戏昵称","账号 ID / SteamID","平台","删除原因","提交删除申请","邮件确认后需要 7–30 天完成删除。进度、皮肤和库存将无法恢复。","客服邮箱：","哪些数据会被删除？","游戏资料、战斗统计、对局历史、游戏进度及库存。","绑定的平台标识符（SteamID、Google Play、Apple ID）及联系方式。","如何进行验证？","点击上方按钮发送预填邮件，并回复我们的确认邮件即可完成删除。"],r:["不再游玩","隐私/数据清除","创建新账号","其他"]},
-ar:{n:"العربية",s:["مركز حذف الحساب","قدّم طلبًا لحذف ملفك الشخصي في اللعبة وبياناتك الشخصية نهائيًا.","الاسم داخل اللعبة","معرف الحساب / SteamID","المنصة","سبب الحذف","إرسال طلب الحذف","يستغرق الحذف من 7 إلى 30 يومًا بعد التأكيد عبر البريد. لا يمكن استعادة التقدم والمظاهر والمخزون.","بريد الدعم:","ما البيانات التي سيتم حذفها؟","ملف اللعبة، إحصائيات القتال، سجل المباريات، التقدم، والمخزون.","معرفات المنصات المرتبطة (SteamID، Google Play، Apple ID) وتفاصيل الاتصال.","كيف تتم عملية التأكيد؟","انقر على الزر أعلاه، وأرسل البريد الإلكتروني الجاهز، ثم قم بالرد على رسالة التأكيد الخاصة بنا."],r:["لم أعد ألعب","الخصوصية / إزالة البيانات","إنشاء حساب جديد","سبب آخر"]}
-};
-const ls=document.getElementById("ls");
-Object.keys(T).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=T[k].n;ls.appendChild(o)});
-function setL(c){
-const k=T[c]?c:"en",d=T[k];
-ls.value=k;document.documentElement.lang=k;document.documentElement.dir=k==="ar"?"rtl":"ltr";
-for(let i=0;i<=13;i++)document.getElementById("t"+i).textContent=d.s[i];
-const r=document.getElementById("fr");r.innerHTML="";d.r.forEach(x=>{const o=document.createElement("option");o.textContent=x;r.appendChild(o)});
+
+body{
+
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+
+background:#e6f2ed;color:#1e293b;margin:0;line-height:1.55
+
 }
-const nl=(navigator.language||"en").toLowerCase();
-setL(T[nl]?nl:(T[nl.split("-")[0]]?nl.split("-")[0]:"en"));
-ls.onchange=()=>setL(ls.value);
-document.getElementById("t6").onclick=()=>{
-const n=document.getElementById("fn").value.trim()||"-",id=document.getElementById("fi").value.trim()||"-",p=document.getElementById("fp").value,rs=document.getElementById("fr").value;
-location.href="mailto:"+em+"?subject="+encodeURIComponent(`Account Deletion [${p}] - ${n}`)+"&body="+encodeURIComponent(`Game: ${G}\nPlatform: ${p}\nNickname: ${n}\nAccount ID / SteamID: ${id}\nReason: ${rs}\n\nPlease permanently delete my account and associated data.`);
+
+.top{
+
+max-width:640px;margin:0 auto;padding:16px 20px;
+
+display:flex;justify-content:space-between;align-items:center;gap:12px
+
+}
+
+.brand{font-weight:800;font-size:15px;color:#217a62;letter-spacing:.3px}
+
+select.lsel{
+
+background:#fff;color:#1e293b;border:1px solid #cbd5e1;
+
+padding:6px 12px;border-radius:99px;font-size:13px;
+
+font-weight:700;cursor:pointer;outline:none;max-width:150px
+
+}
+
+.hero{
+
+max-width:640px;margin:0 auto;padding:10px 20px 28px;text-align:center
+
+}
+
+.hero img{
+
+height:200px;max-width:100%;object-fit:contain;
+
+mix-blend-mode:multiply;margin-bottom:8px
+
+}
+
+h1{margin:0 0 8px;font-size:24px;color:#217a62;font-weight:800}
+
+.sub{margin:0 auto;max-width:480px;font-size:14px;color:#475569}
+
+.white-sec{
+
+background:#fff;border-radius:28px 28px 0 0;
+
+padding:28px 20px 40px;box-shadow:0 -4px 20px rgba(0,0,0,.04)
+
+}
+
+.wrap{max-width:600px;margin:0 auto}
+
+.card{
+
+background:#fff;border-radius:18px;padding:22px;
+
+box-shadow:0 6px 24px rgba(15,23,42,.07);
+
+border:1px solid #f1f5f9;margin-bottom:18px
+
+}
+
+.grid{
+
+display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px
+
+}
+
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+
+label{
+
+display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:5px
+
+}
+
+input,select.fld{
+
+width:100%;background:#f8fafc;border:1px solid #cbd5e1;
+
+color:#0f172a;padding:11px 12px;border-radius:12px;font-size:14px;
+
+outline:none
+
+}
+
+input:focus,select.fld:focus{border-color:#2a8c72;background:#fff}
+
+.btn{
+
+display:block;width:100%;margin-top:8px;padding:13px;
+
+background:#2a8c72;color:#fff;border:none;border-radius:99px;
+
+font-size:15px;font-weight:700;cursor:pointer;
+
+box-shadow:0 4px 14px rgba(42,140,114,.3)
+
+}
+
+.btn:hover{background:#217a62}
+
+.note{
+
+margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;
+
+color:#166534;padding:12px 14px;border-radius:12px;font-size:13px
+
+}
+
+.mail-box{margin-top:12px;text-align:center;font-size:13px;color:#64748b}
+
+.mail{
+
+font-family:monospace;font-weight:700;color:#217a62;
+
+background:#e6f2ed;padding:4px 10px;border-radius:99px;
+
+user-select:all;direction:ltr;display:inline-block
+
+}
+
+details{
+
+background:#fff;border-radius:16px;margin-bottom:12px;
+
+box-shadow:0 4px 16px rgba(15,23,42,.06);border:1px solid #f1f5f9
+
+}
+
+summary{
+
+padding:16px 18px;font-weight:700;font-size:14px;color:#1e293b;
+
+cursor:pointer;list-style:none;display:flex;
+
+justify-content:space-between;align-items:center;gap:12px
+
+}
+
+summary::-webkit-details-marker{display:none}
+
+summary::after{
+
+content:"⌄";width:22px;height:22px;border-radius:50%;
+
+background:#2a8c72;color:#fff;display:flex;
+
+align-items:center;justify-content:center;font-size:14px;flex-shrink:0
+
+}
+
+details[open] summary::after{content:"⌃"}
+
+details p,details ul{
+
+margin:0;padding:0 18px 16px;color:#475569;font-size:14px
+
+}
+
+details ul{padding-inline-start:34px}
+
+.footer{
+
+text-align:center;color:#64748b;font-size:12px;
+
+padding:20px 10px 0
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top">
+
+  <span class="brand">PLAGUE-STRIKE ZOMBIE</span>
+
+  <select class="lsel" id="ls" aria-label="Language"></select>
+
+</div>
+
+<div class="hero">
+
+  <img src="IMG_5559.jpeg" alt="Plague-Strike Zombie">
+
+  <h1 id="t0"></h1>
+
+  <p class="sub" id="t1"></p>
+
+</div>
+
+<div class="white-sec">
+
+<div class="wrap">
+
+  <div class="card">
+
+    <div class="grid">
+
+      <div>
+
+        <label id="t2" for="fn"></label>
+
+        <input id="fn" type="text" placeholder="PlayerName" autocomplete="off">
+
+      </div>
+
+      <div>
+
+        <label id="t3" for="fi"></label>
+
+        <input id="fi" type="text" placeholder="Account ID / SteamID" autocomplete="off">
+
+      </div>
+
+    </div>
+
+    <div class="grid">
+
+      <div>
+
+        <label id="t4" for="fp"></label>
+
+        <select class="fld" id="fp">
+
+          <option value="Steam (PC)">Steam (PC)</option>
+
+          <option value="Android (Google Play)">Android (Google Play)</option>
+
+          <option value="iOS (App Store)">iOS (App Store)</option>
+
+        </select>
+
+      </div>
+
+      <div>
+
+        <label id="t5" for="fr"></label>
+
+        <select class="fld" id="fr"></select>
+
+      </div>
+
+    </div>
+
+    <button class="btn" id="t6" type="button"></button>
+
+    <div class="note" id="t7"></div>
+
+    <div class="mail-box">
+
+      <span id="t8"></span>
+
+      <span class="mail" id="em"></span>
+
+    </div>
+
+  </div>
+
+  <details open>
+
+    <summary id="t9"></summary>
+
+    <ul>
+
+      <li id="t10"></li>
+
+      <li id="t11"></li>
+
+      <li id="t12"></li>
+
+    </ul>
+
+  </details>
+
+  <details>
+
+    <summary id="t13"></summary>
+
+    <p id="t14"></p>
+
+  </details>
+
+  <details>
+
+    <summary id="t15"></summary>
+
+    <p id="t16"></p>
+
+  </details>
+
+  <div class="footer" id="t17"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const G="Plague-Strike Zombie";
+
+const em="kira2000a00@"+"gmail"+".com";
+
+document.getElementById("em").textContent=em;
+
+const T={
+
+en:{
+
+n:"English",
+
+s:[
+
+"Account Deletion Request",
+
+"Request the deletion of your Plague-Strike Zombie game account and associated personal data.",
+
+"In-Game Nickname",
+
+"Account ID / SteamID (if available)",
+
+"Platform used",
+
+"Reason for deletion",
+
+"Prepare Deletion Request",
+
+"Clicking the button opens your email application and prepares a request. Your account is not deleted automatically. We will need to verify that you own the account before processing the request. Processing times will be communicated by support.",
+
+"Support email:",
+
+"What information may be deleted?",
+
+"Your game profile and associated personal data, such as progression, combat statistics, match history and inventory, where applicable.",
+
+"Account identifiers and account-linking records stored by Plague-Strike Zombie, where applicable.",
+
+"Some information may be retained when required by law or reasonably necessary for security, fraud prevention, dispute resolution or enforcement of applicable rules.",
+
+"What happens after I submit a request?",
+
+"After receiving your email, support may contact you to verify account ownership and clarify your request. Submitting a request does not itself complete account deletion. You will receive a response explaining the next steps.",
+
+"What is not deleted?",
+
+"Deleting your Plague-Strike Zombie game account does not delete your separate Steam, Google or Apple account. It also does not automatically delete information held independently by those third-party platforms. Their own privacy and account-deletion procedures apply.",
+
+"Pre-release information: This page describes the planned account-deletion request process. Actual procedures will depend on the services and systems available when the game launches."
+
+],
+
+r:["No longer playing","Privacy / personal data request","I want to start over","Other"]
+
+},
+
+ru:{
+
+n:"Русский",
+
+s:[
+
+"Запрос на удаление аккаунта",
+
+"Запросите удаление игрового аккаунта Plague-Strike Zombie и связанных с ним персональных данных.",
+
+"Игровой никнейм",
+
+"ID аккаунта / SteamID (если имеется)",
+
+"Используемая платформа",
+
+"Причина удаления",
+
+"Подготовить запрос на удаление",
+
+"Нажатие кнопки откроет почтовое приложение и подготовит письмо с запросом. Аккаунт не удаляется автоматически. Перед обработкой запроса нам потребуется проверить, что вы являетесь владельцем аккаунта. Сроки обработки сообщит служба поддержки.",
+
+"Почта поддержки:",
+
+"Какие данные могут быть удалены?",
+
+"Игровой профиль и связанные с ним персональные данные, например прогресс, боевая статистика, история матчей и инвентарь, если такие данные имеются.",
+
+"Идентификаторы аккаунта и записи о привязке аккаунтов, хранящиеся в системах Plague-Strike Zombie, если они имеются.",
+
+"Некоторые сведения могут сохраняться, если этого требует закон или если они обоснованно необходимы для безопасности, предотвращения мошенничества, разрешения споров или применения правил игры.",
+
+"Что происходит после отправки запроса?",
+
+"После получения письма служба поддержки может связаться с вами для проверки принадлежности аккаунта и уточнения запроса. Отправка заявки сама по себе не означает завершённое удаление аккаунта. Вы получите ответ с дальнейшими инструкциями.",
+
+"Что не удаляется?",
+
+"Удаление игрового аккаунта Plague-Strike Zombie не удаляет ваш отдельный аккаунт Steam, Google или Apple. Оно также не удаляет автоматически сведения, которые эти сторонние платформы хранят независимо от нас. Для них действуют собственные процедуры конфиденциальности и удаления аккаунтов.",
+
+"Информация до релиза: эта страница описывает планируемую процедуру запроса на удаление аккаунта. Фактический порядок будет зависеть от сервисов и систем, доступных на момент выхода игры."
+
+],
+
+r:["Больше не играю","Конфиденциальность / удаление личных данных","Хочу начать заново","Другая причина"]
+
+},
+
+uk:{
+
+n:"Українська",
+
+s:[
+
+"Запит на видалення акаунта",
+
+"Запросіть видалення ігрового акаунта Plague-Strike Zombie та пов’язаних із ним персональних даних.",
+
+"Ігровий нікнейм",
+
+"ID акаунта / SteamID (за наявності)",
+
+"Платформа, яку використовуєте",
+
+"Причина видалення",
+
+"Підготувати запит на видалення",
+
+"Натискання кнопки відкриє поштову програму та підготує лист із запитом. Акаунт не видаляється автоматично. Перед обробкою запиту нам потрібно буде перевірити, чи є ви власником акаунта. Строки обробки повідомить служба підтримки.",
+
+"Пошта підтримки:",
+
+"Які дані можуть бути видалені?",
+
+"Ігровий профіль і пов’язані з ним персональні дані, наприклад прогрес, бойова статистика, історія матчів та інвентар, якщо такі дані існують.",
+
+"Ідентифікатори акаунта та записи про прив’язування акаунтів, що зберігаються в системах Plague-Strike Zombie, якщо вони існують.",
+
+"Деякі відомості можуть зберігатися, якщо цього вимагає закон або якщо вони обґрунтовано необхідні для безпеки, запобігання шахрайству, вирішення спорів чи застосування правил гри.",
+
+"Що відбувається після надсилання запиту?",
+
+"Після отримання листа служба підтримки може зв’язатися з вами для перевірки належності акаунта та уточнення запиту. Надсилання заявки саме по собі не означає завершеного видалення акаунта. Ви отримаєте відповідь із подальшими інструкціями.",
+
+"Що не видаляється?",
+
+"Видалення ігрового акаунта Plague-Strike Zombie не видаляє ваш окремий акаунт Steam, Google або Apple. Воно також не видаляє автоматично інформацію, яку ці сторонні платформи зберігають незалежно від нас. Для них діють власні процедури конфіденційності та видалення акаунтів.",
+
+"Інформація до релізу: ця сторінка описує заплановану процедуру запиту на видалення акаунта. Фактичний порядок залежатиме від сервісів і систем, доступних на момент виходу гри."
+
+],
+
+r:["Більше не граю","Конфіденційність / видалення особистих даних","Хочу почати спочатку","Інша причина"]
+
+},
+
+de:{
+
+n:"Deutsch",
+
+s:[
+
+"Antrag auf Kontolöschung",
+
+"Beantragen Sie die Löschung Ihres Plague-Strike-Zombie-Spielkontos und der damit verbundenen personenbezogenen Daten.",
+
+"Spielername",
+
+"Konto-ID / SteamID (falls vorhanden)",
+
+"Verwendete Plattform",
+
+"Grund für die Löschung",
+
+"Löschantrag vorbereiten",
+
+"Durch Klicken auf die Schaltfläche wird Ihr E-Mail-Programm geöffnet und eine Anfrage vorbereitet. Ihr Konto wird nicht automatisch gelöscht. Vor der Bearbeitung müssen wir überprüfen, ob Sie der Kontoinhaber sind. Über die Bearbeitungszeit informiert Sie der Support.",
+
+"Support-E-Mail:",
+
+"Welche Daten können gelöscht werden?",
+
+"Ihr Spielprofil und damit verbundene personenbezogene Daten, beispielsweise Fortschritt, Kampfstatistiken, Spielverlauf und Inventar, sofern diese Daten vorhanden sind.",
+
+"Konto-IDs und Verknüpfungsdaten, die in den Systemen von Plague-Strike Zombie gespeichert sind, sofern vorhanden.",
+
+"Einige Informationen können aufbewahrt werden, wenn dies gesetzlich vorgeschrieben oder aus Sicherheitsgründen, zur Betrugsprävention, Streitbeilegung oder Durchsetzung geltender Regeln erforderlich ist.",
+
+"Was geschieht nach dem Absenden?",
+
+"Nach Eingang Ihrer E-Mail kann der Support Sie kontaktieren, um Ihre Kontoinhaberschaft zu überprüfen und Ihre Anfrage zu klären. Das Absenden eines Antrags bedeutet nicht, dass das Konto bereits gelöscht wurde. Sie erhalten eine Antwort mit den nächsten Schritten.",
+
+"Was wird nicht gelöscht?",
+
+"Die Löschung Ihres Plague-Strike-Zombie-Spielkontos löscht nicht Ihr separates Steam-, Google- oder Apple-Konto. Ebenso werden dadurch keine Daten gelöscht, die diese Drittanbieter unabhängig von uns speichern. Für diese Plattformen gelten eigene Datenschutz- und Kontolöschungsverfahren.",
+
+"Informationen vor der Veröffentlichung: Diese Seite beschreibt das geplante Verfahren für Kontolöschungsanfragen. Das tatsächliche Verfahren hängt von den zum Spielstart verfügbaren Diensten und Systemen ab."
+
+],
+
+r:["Ich spiele nicht mehr","Datenschutz / Löschung personenbezogener Daten","Ich möchte neu anfangen","Sonstiges"]
+
+},
+
+zh:{
+
+n:"中文",
+
+s:[
+
+"账号删除申请",
+
+"申请删除您的 Plague-Strike Zombie 游戏账号及相关个人数据。",
+
+"游戏昵称",
+
+"账号 ID / SteamID（如有）",
+
+"使用的平台",
+
+"删除原因",
+
+"准备删除申请",
+
+"点击按钮将打开您的邮件应用并准备申请邮件。账号不会自动删除。在处理申请之前，我们需要验证您是否为该账号的所有者。处理时间将由客服告知。",
+
+"客服邮箱：",
+
+"哪些数据可能被删除？",
+
+"您的游戏资料及相关个人数据，例如游戏进度、战斗统计、对局历史和库存（如有）。",
+
+"存储在 Plague-Strike Zombie 系统中的账号标识符和账号关联记录（如有）。",
+
+"如果法律要求，或出于安全、防止欺诈、解决争议或执行适用规则的合理需要，部分信息可能会被保留。",
+
+"提交申请后会发生什么？",
+
+"收到邮件后，客服可能会联系您，以验证账号所有权并确认您的申请。提交申请并不代表账号已经删除。您将收到后续处理步骤的回复。",
+
+"哪些内容不会被删除？",
+
+"删除 Plague-Strike Zombie 游戏账号不会删除您独立的 Steam、Google 或 Apple 账号，也不会自动删除这些第三方平台独立持有的信息。这些平台有各自的隐私政策和账号删除流程。",
+
+"发布前说明：本页面介绍的是计划中的账号删除申请流程。实际流程将取决于游戏发布时可用的服务和系统。"
+
+],
+
+r:["不再游玩","隐私 / 个人数据删除","想重新开始","其他"]
+
+},
+
+ar:{
+
+n:"العربية",
+
+s:[
+
+"طلب حذف الحساب",
+
+"اطلب حذف حسابك في لعبة Plague-Strike Zombie والبيانات الشخصية المرتبطة به.",
+
+"اسم اللاعب داخل اللعبة",
+
+"معرّف الحساب / SteamID (إن وجد)",
+
+"المنصة المستخدمة",
+
+"سبب الحذف",
+
+"إعداد طلب الحذف",
+
+"سيؤدي الضغط على الزر إلى فتح تطبيق البريد الإلكتروني وإعداد رسالة طلب. لن يتم حذف الحساب تلقائيًا. سنحتاج إلى التحقق من أنك مالك الحساب قبل معالجة الطلب. سيخبرك فريق الدعم بالمدة اللازمة للمعالجة.",
+
+"البريد الإلكتروني للدعم:",
+
+"ما البيانات التي يمكن حذفها؟",
+
+"ملفك الشخصي في اللعبة والبيانات الشخصية المرتبطة به، مثل التقدم وإحصائيات القتال وسجل المباريات والمخزون، إن وجدت.",
+
+"معرّفات الحساب وسجلات ربط الحسابات المخزنة في أنظمة Plague-Strike Zombie، إن وجدت.",
+
+"قد يتم الاحتفاظ ببعض المعلومات إذا كان القانون يتطلب ذلك أو إذا كان الاحتفاظ بها ضروريًا بشكل معقول للأمان أو منع الاحتيال أو حل النزاعات أو تطبيق القواعد المعمول بها.",
+
+"ماذا يحدث بعد إرسال الطلب؟",
+
+"بعد استلام رسالتك، قد يتواصل معك فريق الدعم للتحقق من ملكية الحساب وتوضيح طلبك. إرسال الطلب لا يعني أن الحساب قد حُذف بالفعل. ستتلقى ردًا يوضح الخطوات التالية.",
+
+"ما الذي لن يتم حذفه؟",
+
+"حذف حساب لعبة Plague-Strike Zombie لا يؤدي إلى حذف حسابك المستقل على Steam أو Google أو Apple. كما أنه لا يحذف تلقائيًا المعلومات التي تحتفظ بها هذه المنصات الخارجية بشكل مستقل. ولكل منها إجراءاتها الخاصة المتعلقة بالخصوصية وحذف الحسابات.",
+
+"معلومات ما قبل الإطلاق: تصف هذه الصفحة الإجراء المخطط لطلبات حذف الحساب. وستعتمد الإجراءات الفعلية على الخدمات والأنظمة المتاحة عند إطلاق اللعبة."
+
+],
+
+r:["لم أعد ألعب","الخصوصية / حذف البيانات الشخصية","أريد البدء من جديد","سبب آخر"]
+
+}
+
 };
+
+const ls=document.getElementById("ls");
+
+Object.keys(T).forEach(k=>{
+
+const o=document.createElement("option");
+
+o.value=k;
+
+o.textContent=T[k].n;
+
+ls.appendChild(o);
+
+});
+
+function setL(c){
+
+const k=T[c]?c:"en";
+
+const d=T[k];
+
+ls.value=k;
+
+document.documentElement.lang=k;
+
+document.documentElement.dir=k==="ar"?"rtl":"ltr";
+
+for(let i=0;i<d.s.length;i++){
+
+document.getElementById("t"+i).textContent=d.s[i];
+
+}
+
+const r=document.getElementById("fr");
+
+r.innerHTML="";
+
+d.r.forEach(x=>{
+
+const o=document.createElement("option");
+
+o.textContent=x;
+
+r.appendChild(o);
+
+});
+
+}
+
+const nl=(navigator.language||"en").toLowerCase();
+
+setL(T[nl]?nl:(T[nl.split("-")[0]]?nl.split("-")[0]:"en"));
+
+ls.onchange=()=>setL(ls.value);
+
+document.getElementById("t6").onclick=()=>{
+
+const n=document.getElementById("fn").value.trim()||"-";
+
+const id=document.getElementById("fi").value.trim()||"-";
+
+const p=document.getElementById("fp").value;
+
+const rs=document.getElementById("fr").value;
+
+const subject=`Account Deletion Request [${p}] - ${n}`;
+
+const body=
+
+`Game: ${G}
+
+Platform used: ${p}
+
+In-game nickname: ${n}
+
+Account ID / SteamID: ${id}
+
+Reason: ${rs}
+
+I request the deletion of my Plague-Strike Zombie game account and associated personal data.
+
+Please contact me if additional information or account ownership verification is required.`;
+
+location.href=
+
+"mailto:"+em+
+
+"?subject="+encodeURIComponent(subject)+
+
+"&body="+encodeURIComponent(body);
+
+};
+
 </script>
+
 </body>
+
 </html>
