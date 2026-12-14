@@ -12,6 +12,8 @@
 
 <meta name="description" content="Request deletion of your Plague-Strike Zombie game account and associated personal data.">
 
+<meta name="color-scheme" content="light">
+
 <title>Account Deletion — Plague-Strike Zombie</title>
 
 <style>
@@ -124,6 +126,12 @@ box-shadow:0 4px 14px rgba(42,140,114,.3)
 
 .btn:hover{background:#217a62}
 
+.btn:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{
+
+outline:2px solid #217a62;outline-offset:3px
+
+}
+
 .note{
 
 margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;
@@ -192,6 +200,10 @@ padding:20px 10px 0
 
 }
 
+[dir="rtl"] .mail-box{text-align:center}
+
+[dir="rtl"] .mail{direction:ltr}
+
 </style>
 
 </head>
@@ -228,7 +240,7 @@ padding:20px 10px 0
 
         <label id="t2" for="fn"></label>
 
-        <input id="fn" type="text" placeholder="PlayerName" autocomplete="off">
+        <input id="fn" type="text" placeholder="" autocomplete="off">
 
       </div>
 
@@ -236,7 +248,7 @@ padding:20px 10px 0
 
         <label id="t3" for="fi"></label>
 
-        <input id="fi" type="text" placeholder="Account ID / SteamID" autocomplete="off">
+        <input id="fi" type="text" placeholder="" autocomplete="off">
 
       </div>
 
@@ -248,15 +260,7 @@ padding:20px 10px 0
 
         <label id="t4" for="fp"></label>
 
-        <select class="fld" id="fp">
-
-          <option value="Steam (PC)">Steam (PC)</option>
-
-          <option value="Android (Google Play)">Android (Google Play)</option>
-
-          <option value="iOS (App Store)">iOS (App Store)</option>
-
-        </select>
+        <select class="fld" id="fp"></select>
 
       </div>
 
@@ -336,6 +340,12 @@ en:{
 
 n:"English",
 
+lang:"en",
+
+ph:["PlayerName","Account ID / SteamID"],
+
+p:["Steam (PC)","Android (Google Play)","iOS (App Store)"],
+
 s:[
 
 "Account Deletion Request",
@@ -383,6 +393,12 @@ r:["No longer playing","Privacy / personal data request","I want to start over",
 ru:{
 
 n:"Русский",
+
+lang:"ru",
+
+ph:["Игровой никнейм","ID аккаунта / SteamID"],
+
+p:["Steam (ПК)","Android (Google Play)","iOS (App Store)"],
 
 s:[
 
@@ -432,6 +448,12 @@ uk:{
 
 n:"Українська",
 
+lang:"uk",
+
+ph:["Ігровий нікнейм","ID акаунта / SteamID"],
+
+p:["Steam (ПК)","Android (Google Play)","iOS (App Store)"],
+
 s:[
 
 "Запит на видалення акаунта",
@@ -479,6 +501,12 @@ r:["Більше не граю","Конфіденційність / видале
 de:{
 
 n:"Deutsch",
+
+lang:"de",
+
+ph:["Spielername","Konto-ID / SteamID"],
+
+p:["Steam (PC)","Android (Google Play)","iOS (App Store)"],
 
 s:[
 
@@ -528,6 +556,12 @@ zh:{
 
 n:"中文",
 
+lang:"zh-CN",
+
+ph:["游戏昵称","账号 ID / SteamID"],
+
+p:["Steam（PC）","Android（Google Play）","iOS（App Store）"],
+
 s:[
 
 "账号删除申请",
@@ -575,6 +609,12 @@ r:["不再游玩","隐私 / 个人数据删除","想重新开始","其他"]
 ar:{
 
 n:"العربية",
+
+lang:"ar",
+
+ph:["اسم اللاعب داخل اللعبة","معرّف الحساب / SteamID"],
+
+p:["Steam (الكمبيوتر)","Android (Google Play)","iOS (App Store)"],
 
 s:[
 
@@ -644,7 +684,7 @@ const d=T[k];
 
 ls.value=k;
 
-document.documentElement.lang=k;
+document.documentElement.lang=d.lang;
 
 document.documentElement.dir=k==="ar"?"rtl":"ltr";
 
@@ -654,11 +694,41 @@ document.getElementById("t"+i).textContent=d.s[i];
 
 }
 
+document.getElementById("fn").placeholder=d.ph[0];
+
+document.getElementById("fi").placeholder=d.ph[1];
+
+const p=document.getElementById("fp");
+
+p.innerHTML="";
+
+const platformValues=[
+
+"Steam (PC)",
+
+"Android (Google Play)",
+
+"iOS (App Store)"
+
+];
+
+d.p.forEach((label,i)=>{
+
+const o=document.createElement("option");
+
+o.value=platformValues[i];
+
+o.textContent=label;
+
+p.appendChild(o);
+
+});
+
 const r=document.getElementById("fr");
 
 r.innerHTML="";
 
-d.r.forEach(x=>{
+d.r.forEach((x)=>{
 
 const o=document.createElement("option");
 
@@ -672,7 +742,13 @@ r.appendChild(o);
 
 const nl=(navigator.language||"en").toLowerCase();
 
-setL(T[nl]?nl:(T[nl.split("-")[0]]?nl.split("-")[0]:"en"));
+setL(
+
+T[nl]?nl:
+
+(T[nl.split("-")[0]]?nl.split("-")[0]:"en")
+
+);
 
 ls.onchange=()=>setL(ls.value);
 
