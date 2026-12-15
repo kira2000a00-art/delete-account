@@ -445,31 +445,17 @@ const p=document.getElementById("fp").value;
 
 const rs=document.getElementById("fr").value;
 
-const subject=`Account Deletion Request [${p}] - ${n}`;
-
-const body=
-
-`Game: ${G}
-
-Platform / store used: ${p}
-
-In-game nickname: ${n}
-
-Account ID / SteamID: ${id}
-
-Reason: ${rs}
-
-I request the deletion of my Plague-Strike Zombie game account and associated personal data.
-
-Please contact me if additional information or account ownership verification is required.`;
+const platformSelect=document.getElementById("fp");
+const platform=platformSelect.options[platformSelect.selectedIndex]?.textContent||platformSelect.value;
+const prepared=window.PSZDeletionI18n.buildMail(ls.value,platform,n,id,rs);
 
 location.href=
 
 "mailto:"+em+
 
-"?subject="+encodeURIComponent(subject)+
+"?subject="+encodeURIComponent(prepared.subject)+
 
-"&body="+encodeURIComponent(body);
+"&body="+encodeURIComponent(prepared.body);
 
 };
 
