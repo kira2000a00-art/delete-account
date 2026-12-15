@@ -27,7 +27,7 @@ n:"English",
 
 lang:"en",
 
-ph:["PlayerName","Account ID / SteamID"],
+ph:["PlayerName","PSZ Account ID / SteamID64"],
 
 p:["Steam (PC)","Android (Google Play)","iOS (App Store)"],
 
@@ -39,7 +39,7 @@ s:[
 
 "In-Game Nickname",
 
-"Account ID / SteamID (if available)",
+"PSZ Account ID / SteamID64 (if available)",
 
 "Platform / store used",
 
@@ -71,6 +71,14 @@ s:[
 
 ],
 
+mail:{
+ game:"Game",platform:"Platform / store used",nickname:"In-game nickname",
+ account:"PSZ Account ID / SteamID64 (if available)",reason:"Reason for deletion",
+ request:"I request deletion of my Plague-Strike Zombie game account and the personal data associated with it.",
+ followup:"Please contact me if additional information or proof of account ownership is required.",
+ safety:"Do not include passwords, sign-in tokens or verification codes in this email."
+},
+
 r:["No longer playing","Privacy / personal data request","I want to start over","Other"]
 
 },
@@ -81,7 +89,7 @@ n:"Русский",
 
 lang:"ru",
 
-ph:["Игровой никнейм","ID аккаунта / SteamID"],
+ph:["Игровой никнейм","ID аккаунта PSZ / SteamID64"],
 
 p:["Steam (ПК)","Android (Google Play)","iOS (App Store)"],
 
@@ -93,7 +101,7 @@ s:[
 
 "Игровой никнейм",
 
-"ID аккаунта / SteamID (если имеется)",
+"ID аккаунта PSZ / SteamID64 (если имеется)",
 
 "Используемая платформа / магазин",
 
@@ -125,6 +133,14 @@ s:[
 
 ],
 
+mail:{
+ game:"Игра",platform:"Платформа / магазин",nickname:"Игровой никнейм",
+ account:"ID аккаунта PSZ / SteamID64 (если имеется)",reason:"Причина удаления",
+ request:"Прошу удалить мой игровой аккаунт Plague-Strike Zombie и связанные с ним персональные данные.",
+ followup:"Свяжитесь со мной, если потребуется дополнительная информация или подтверждение владения аккаунтом.",
+ safety:"Не указывайте в письме пароли, токены входа или коды подтверждения."
+},
+
 r:["Больше не играю","Конфиденциальность / удаление личных данных","Хочу начать заново","Другая причина"]
 
 },
@@ -135,7 +151,7 @@ n:"Українська",
 
 lang:"uk",
 
-ph:["Ігровий нікнейм","ID акаунта / SteamID"],
+ph:["Ігровий нікнейм","ID акаунта PSZ / SteamID64"],
 
 p:["Steam (ПК)","Android (Google Play)","iOS (App Store)"],
 
@@ -147,7 +163,7 @@ s:[
 
 "Ігровий нікнейм",
 
-"ID акаунта / SteamID (за наявності)",
+"ID акаунта PSZ / SteamID64 (за наявності)",
 
 "Платформа / магазин, який ви використовуєте",
 
@@ -179,6 +195,14 @@ s:[
 
 ],
 
+mail:{
+ game:"Гра",platform:"Платформа / магазин",nickname:"Ігровий нікнейм",
+ account:"ID акаунта PSZ / SteamID64 (за наявності)",reason:"Причина видалення",
+ request:"Прошу видалити мій ігровий акаунт Plague-Strike Zombie та пов’язані з ним персональні дані.",
+ followup:"Зв’яжіться зі мною, якщо потрібна додаткова інформація або підтвердження належності акаунта.",
+ safety:"Не вказуйте в листі паролі, токени входу або коди підтвердження."
+},
+
 r:["Більше не граю","Конфіденційність / видалення особистих даних","Хочу почати спочатку","Інша причина"]
 
 },
@@ -189,7 +213,7 @@ n:"Deutsch",
 
 lang:"de",
 
-ph:["Spielername","Konto-ID / SteamID"],
+ph:["Spielername","PSZ-Konto-ID / SteamID64"],
 
 p:["Steam (PC)","Android (Google Play)","iOS (App Store)"],
 
@@ -201,7 +225,7 @@ s:[
 
 "Spielername",
 
-"Konto-ID / SteamID (falls vorhanden)",
+"PSZ-Konto-ID / SteamID64 (falls vorhanden)",
 
 "Verwendete Plattform / Store",
 
@@ -233,6 +257,14 @@ s:[
 
 ],
 
+mail:{
+ game:"Spiel",platform:"Verwendete Plattform / Store",nickname:"Spielername",
+ account:"PSZ-Konto-ID / SteamID64 (falls vorhanden)",reason:"Grund für die Löschung",
+ request:"Ich beantrage die Löschung meines Plague-Strike-Zombie-Spielkontos und der damit verbundenen personenbezogenen Daten.",
+ followup:"Bitte kontaktieren Sie mich, falls weitere Informationen oder ein Nachweis der Kontoinhaberschaft erforderlich sind.",
+ safety:"Geben Sie in dieser E-Mail keine Passwörter, Anmeldetokens oder Bestätigungscodes an."
+},
+
 r:["Ich spiele nicht mehr","Datenschutz / Löschung personenbezogener Daten","Ich möchte neu anfangen","Sonstiges"]
 
 },
@@ -243,7 +275,7 @@ n:"中文",
 
 lang:"zh-CN",
 
-ph:["游戏昵称","账号 ID / SteamID"],
+ph:["游戏昵称","PSZ 账号 ID / SteamID64"],
 
 p:["Steam（PC）","Android（Google Play）","iOS（App Store）"],
 
@@ -255,7 +287,7 @@ s:[
 
 "游戏昵称",
 
-"账号 ID / SteamID（如有）",
+"PSZ 账号 ID / SteamID64（如有）",
 
 "使用的平台 / 商店",
 
@@ -287,6 +319,14 @@ s:[
 
 ],
 
+mail:{
+ game:"游戏",platform:"使用的平台 / 商店",nickname:"游戏昵称",
+ account:"PSZ 账号 ID / SteamID64（如有）",reason:"删除原因",
+ request:"我申请删除我的 Plague-Strike Zombie 游戏账号及与其相关的个人数据。",
+ followup:"如需补充信息或验证账号所有权，请与我联系。",
+ safety:"请勿在此邮件中提供密码、登录令牌或验证码。"
+},
+
 r:["不再游玩","隐私 / 个人数据删除","想重新开始","其他"]
 
 },
@@ -297,7 +337,7 @@ n:"العربية",
 
 lang:"ar",
 
-ph:["اسم اللاعب داخل اللعبة","معرّف الحساب / SteamID"],
+ph:["اسم اللاعب داخل اللعبة","معرّف حساب PSZ / SteamID64"],
 
 p:["Steam (الكمبيوتر)","Android (Google Play)","iOS (App Store)"],
 
@@ -309,7 +349,7 @@ s:[
 
 "اسم اللاعب داخل اللعبة",
 
-"معرّف الحساب / SteamID (إن وجد)",
+"معرّف حساب PSZ / SteamID64 (إن وجد)",
 
 "المنصة / المتجر المستخدم",
 
@@ -341,10 +381,37 @@ s:[
 
 ],
 
+mail:{
+ game:"اللعبة",platform:"المنصة / المتجر المستخدم",nickname:"اسم اللاعب داخل اللعبة",
+ account:"معرّف حساب PSZ / SteamID64 (إن وجد)",reason:"سبب الحذف",
+ request:"أطلب حذف حسابي في لعبة Plague-Strike Zombie والبيانات الشخصية المرتبطة به.",
+ followup:"يرجى التواصل معي إذا كانت هناك حاجة إلى معلومات إضافية أو إثبات ملكية الحساب.",
+ safety:"لا تُدرج كلمات المرور أو رموز تسجيل الدخول أو رموز التحقق في هذه الرسالة."
+},
+
 r:["لم أعد ألعب","الخصوصية / حذف البيانات الشخصية","أريد البدء من جديد","سبب آخر"]
 
 }
 
 };
-return { PRIVACY_LINK_TEXT: PRIVACY_LINK_TEXT, TERMS_LINK_TEXT: TERMS_LINK_TEXT, T: T };
+function buildMail(language, platform, nickname, accountId, reason) {
+ const d = T[T[language] ? language : "en"];
+ const m = d.mail;
+ return {
+  subject: d.s[0] + " [" + platform + "] - " + nickname,
+  body: [
+   m.game + ": Plague-Strike Zombie",
+   m.platform + ": " + platform,
+   m.nickname + ": " + nickname,
+   m.account + ": " + accountId,
+   m.reason + ": " + reason,
+   "",
+   m.request,
+   m.followup,
+   "",
+   m.safety
+  ].join("\n")
+ };
+}
+return { PRIVACY_LINK_TEXT: PRIVACY_LINK_TEXT, TERMS_LINK_TEXT: TERMS_LINK_TEXT, T: T, buildMail: buildMail };
 })();
