@@ -65,7 +65,7 @@ s:[
 
 "What is not deleted?",
 
-"Deleting your Plague-Strike Zombie game account does not delete your separate Steam, Google or Apple account. It also does not automatically delete information held independently by those third-party platforms. Their own privacy and account-deletion procedures apply.",
+"Deleting your Plague-Strike Zombie game account does not delete your separate Steam, Google or Apple account. It also does not automatically delete information held independently by those third-party platforms. Their own privacy and account-deletion procedures apply. It also does not automatically delete server-specific records independently held by community server operators; you may need to contact the relevant operator directly.",
 
 "Pre-release information: This page describes the planned account-deletion request process. Actual procedures will depend on the services and systems available when the game launches."
 
@@ -127,7 +127,7 @@ s:[
 
 "Что не удаляется?",
 
-"Удаление игрового аккаунта Plague-Strike Zombie не удаляет ваш отдельный аккаунт Steam, Google или Apple. Оно также не удаляет автоматически сведения, которые эти сторонние платформы хранят независимо от нас. Для них действуют собственные процедуры конфиденциальности и удаления аккаунтов.",
+"Удаление игрового аккаунта Plague-Strike Zombie не удаляет ваш отдельный аккаунт Steam, Google или Apple. Оно также не удаляет автоматически сведения, которые эти сторонние платформы хранят независимо от нас. Для них действуют собственные процедуры конфиденциальности и удаления аккаунтов. Удаление также не приводит автоматически к удалению серверных записей, которые независимо хранят операторы community-серверов; при необходимости обратитесь напрямую к соответствующему оператору.",
 
 "Информация до релиза: эта страница описывает планируемую процедуру запроса на удаление аккаунта. Фактический порядок будет зависеть от сервисов и систем, доступных на момент выхода игры."
 
@@ -189,7 +189,7 @@ s:[
 
 "Що не видаляється?",
 
-"Видалення ігрового акаунта Plague-Strike Zombie не видаляє ваш окремий акаунт Steam, Google або Apple. Воно також не видаляє автоматично інформацію, яку ці сторонні платформи зберігають незалежно від нас. Для них діють власні процедури конфіденційності та видалення акаунтів.",
+"Видалення ігрового акаунта Plague-Strike Zombie не видаляє ваш окремий акаунт Steam, Google або Apple. Воно також не видаляє автоматично інформацію, яку ці сторонні платформи зберігають незалежно від нас. Для них діють власні процедури конфіденційності та видалення акаунтів. Видалення також не призводить автоматично до видалення серверних записів, які незалежно зберігають оператори community-серверів; за потреби зверніться безпосередньо до відповідного оператора.",
 
 "Інформація до релізу: ця сторінка описує заплановану процедуру запиту на видалення акаунта. Фактичний порядок залежатиме від сервісів і систем, доступних на момент виходу гри."
 
@@ -251,7 +251,7 @@ s:[
 
 "Was wird nicht gelöscht?",
 
-"Die Löschung Ihres Plague-Strike-Zombie-Spielkontos löscht nicht Ihr separates Steam-, Google- oder Apple-Konto. Ebenso werden dadurch keine Daten gelöscht, die diese Drittanbieter unabhängig von uns speichern. Für diese Plattformen gelten eigene Datenschutz- und Kontolöschungsverfahren.",
+"Die Löschung Ihres Plague-Strike-Zombie-Spielkontos löscht nicht Ihr separates Steam-, Google- oder Apple-Konto. Ebenso werden dadurch keine Daten gelöscht, die diese Drittanbieter unabhängig von uns speichern. Für diese Plattformen gelten eigene Datenschutz- und Kontolöschungsverfahren. Sie löscht auch nicht automatisch serverbezogene Datensätze, die Betreiber von Community-Servern unabhängig aufbewahren; wenden Sie sich gegebenenfalls direkt an den jeweiligen Betreiber.",
 
 "Informationen vor der Veröffentlichung: Diese Seite beschreibt das geplante Verfahren für Kontolöschungsanfragen. Das tatsächliche Verfahren hängt von den zum Spielstart verfügbaren Diensten und Systemen ab."
 
@@ -313,7 +313,7 @@ s:[
 
 "哪些内容不会被删除？",
 
-"删除 Plague-Strike Zombie 游戏账号不会删除您独立的 Steam、Google 或 Apple 账号，也不会自动删除这些第三方平台独立持有的信息。这些平台有各自的隐私政策和账号删除流程。",
+"删除 Plague-Strike Zombie 游戏账号不会删除您独立的 Steam、Google 或 Apple 账号，也不会自动删除这些第三方平台独立持有的信息。这些平台有各自的隐私政策和账号删除流程。它也不会自动删除社区服务器运营者独立保存的服务器记录；如有需要，您可能需要直接联系相关运营者。",
 
 "发布前说明：本页面介绍的是计划中的账号删除申请流程。实际流程将取决于游戏发布时可用的服务和系统。"
 
@@ -375,7 +375,7 @@ s:[
 
 "ما الذي لن يتم حذفه؟",
 
-"حذف حساب لعبة Plague-Strike Zombie لا يؤدي إلى حذف حسابك المستقل على Steam أو Google أو Apple. كما أنه لا يحذف تلقائيًا المعلومات التي تحتفظ بها هذه المنصات الخارجية بشكل مستقل. ولكل منها إجراءاتها الخاصة المتعلقة بالخصوصية وحذف الحسابات.",
+"حذف حساب لعبة Plague-Strike Zombie لا يؤدي إلى حذف حسابك المستقل على Steam أو Google أو Apple. كما أنه لا يحذف تلقائيًا المعلومات التي تحتفظ بها هذه المنصات الخارجية بشكل مستقل. ولكل منها إجراءاتها الخاصة المتعلقة بالخصوصية وحذف الحسابات. كما أنه لا يحذف تلقائياً السجلات الخاصة بالخادم التي يحتفظ بها مشغّلو خوادم المجتمع بشكل مستقل؛ وقد تحتاج إلى التواصل مباشرةً مع المشغّل المعني.",
 
 "معلومات ما قبل الإطلاق: تصف هذه الصفحة الإجراء المخطط لطلبات حذف الحساب. وستعتمد الإجراءات الفعلية على الخدمات والأنظمة المتاحة عند إطلاق اللعبة."
 
