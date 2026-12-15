@@ -47,7 +47,7 @@ s:[
 
 "Prepare Deletion Request",
 
-"Clicking the button opens your email application and prepares a request. Your account is not deleted automatically. We will need to verify that you own the account before processing the request. Processing times will be communicated by support.",
+"Clicking the button opens your email application and prepares a request. Your account is not deleted automatically. Sending the email does not itself erase account data or revoke active sessions. We will verify that you own the account before processing the request. The actual deletion procedure and processing times will be confirmed by support.",
 
 "Support email:",
 
@@ -109,7 +109,7 @@ s:[
 
 "Подготовить запрос на удаление",
 
-"Нажатие кнопки откроет почтовое приложение и подготовит письмо с запросом. Аккаунт не удаляется автоматически. Перед обработкой запроса нам потребуется проверить, что вы являетесь владельцем аккаунта. Сроки обработки сообщит служба поддержки.",
+"Нажатие кнопки откроет почтовое приложение и подготовит письмо с запросом. Аккаунт не удаляется автоматически. Отправка письма сама по себе не удаляет данные аккаунта и не отзывает активные сессии. Перед обработкой запроса мы проверим, что вы являетесь владельцем аккаунта. Порядок фактического удаления и сроки обработки сообщит служба поддержки.",
 
 "Почта поддержки:",
 
@@ -171,7 +171,7 @@ s:[
 
 "Підготувати запит на видалення",
 
-"Натискання кнопки відкриє поштову програму та підготує лист із запитом. Акаунт не видаляється автоматично. Перед обробкою запиту нам потрібно буде перевірити, чи є ви власником акаунта. Строки обробки повідомить служба підтримки.",
+"Натискання кнопки відкриє поштову програму та підготує лист із запитом. Акаунт не видаляється автоматично. Надсилання листа саме по собі не видаляє дані акаунта й не відкликає активні сесії. Перед обробкою запиту ми перевіримо, чи є ви власником акаунта. Порядок фактичного видалення та строки обробки повідомить служба підтримки.",
 
 "Пошта підтримки:",
 
@@ -233,7 +233,7 @@ s:[
 
 "Löschantrag vorbereiten",
 
-"Durch Klicken auf die Schaltfläche wird Ihr E-Mail-Programm geöffnet und eine Anfrage vorbereitet. Ihr Konto wird nicht automatisch gelöscht. Vor der Bearbeitung müssen wir überprüfen, ob Sie der Kontoinhaber sind. Über die Bearbeitungszeit informiert Sie der Support.",
+"Durch Klicken auf die Schaltfläche wird Ihr E-Mail-Programm geöffnet und eine Anfrage vorbereitet. Ihr Konto wird nicht automatisch gelöscht. Das Senden der E-Mail löscht weder Kontodaten noch widerruft es aktive Sitzungen. Vor der Bearbeitung prüfen wir, ob Sie der Kontoinhaber sind. Das tatsächliche Löschverfahren und die Bearbeitungszeit werden vom Support bestätigt.",
 
 "Support-E-Mail:",
 
@@ -295,7 +295,7 @@ s:[
 
 "准备删除申请",
 
-"点击按钮将打开您的邮件应用并准备申请邮件。账号不会自动删除。在处理申请之前，我们需要验证您是否为该账号的所有者。处理时间将由客服告知。",
+"点击按钮将打开您的邮件应用并准备申请邮件。账号不会自动删除。发送邮件本身不会删除账号数据，也不会撤销活动会话。在处理申请之前，我们会验证您是否为该账号的所有者。实际删除流程和处理时间将由客服确认。",
 
 "客服邮箱：",
 
@@ -357,7 +357,7 @@ s:[
 
 "إعداد طلب الحذف",
 
-"سيؤدي الضغط على الزر إلى فتح تطبيق البريد الإلكتروني وإعداد رسالة طلب. لن يتم حذف الحساب تلقائيًا. سنحتاج إلى التحقق من أنك مالك الحساب قبل معالجة الطلب. سيخبرك فريق الدعم بالمدة اللازمة للمعالجة.",
+"سيؤدي الضغط على الزر إلى فتح تطبيق البريد الإلكتروني وإعداد رسالة طلب. لن يتم حذف الحساب تلقائيًا. إرسال البريد الإلكتروني لا يحذف بيانات الحساب بحد ذاته ولا يلغي الجلسات النشطة. سنتحقق من أنك مالك الحساب قبل معالجة الطلب. وسيؤكد فريق الدعم إجراء الحذف الفعلي والمدة اللازمة للمعالجة.",
 
 "البريد الإلكتروني للدعم:",
 
